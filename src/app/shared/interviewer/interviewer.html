@@ -1,13 +1,8 @@
-<aside class="room" [attr.data-mood]="mood()">
+<aside class="room" [class.quiet]="quiet()" [attr.data-mood]="mood()">
+  <div class="booth-label">Cabina</div>
   <div class="presence">
     <div class="avatar" aria-hidden="true">
-      <span class="hair"></span>
-      <span class="face">
-        <span class="eye left"></span>
-        <span class="eye right"></span>
-        <span class="smile"></span>
-      </span>
-      <span class="live"></span>
+      <span>E</span>
     </div>
     <div>
       <strong>{{ name }}</strong>
@@ -16,12 +11,11 @@
     </div>
   </div>
 
+  <div class="wave" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
   <div class="bubble" aria-live="polite">
     <p>{{ visibleText() }}<span class="caret" [class.on]="typing()"></span></p>
-    @if (mood() === 'listening') {
-      <div class="dots" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </div>
-    }
   </div>
 </aside>

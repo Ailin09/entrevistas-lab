@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AppState } from '../models/practice.model';
+import { AppState, PracticeSession, SavedAnswer, SessionAnswer } from '../models/practice.model';
 
 export const STORAGE_KEY = 'entrevistas-lab:v1';
 
@@ -22,8 +22,8 @@ export class StorageService {
       const parsed = JSON.parse(raw) as Partial<AppState>;
       return {
         profile: { name: parsed.profile?.name ?? '' },
-        answers: parsed.answers ?? {},
-        sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+        answers: normalizeAnswers(parsed.answers),
+        sessions: Array.isArray(parsed.sessions) ? parsed.sessions.map(normalizeSession) : [],
         activeSessionId: parsed.activeSessionId ?? null,
       };
     } catch {
@@ -38,4 +38,40 @@ export class StorageService {
   clear(): void {
     localStorage.removeItem(STORAGE_KEY);
   }
+}
+
+function normalizeAnswers(answers: Record<string, SavedAnswer> | undefined): Record<string, SavedAnswer> {
+  if (!answers) {
+    return {};
+  }
+  return Object.fromEntries(
+    Object.entries(answers).map(([id, answer]) => [
+      id,
+      {
+        questionId: answer.questionId ?? id,
+        text: answer.text ?? '',
+        updatedAt: answer.updatedAt ?? new Date().toISOString(),
+        selfScore: answer.selfScore ?? null,
+        autoScore: answer.autoScore ?? null,
+        evaluation: answer.evaluation ?? null,
+        revealed: Boolean(answer.revealed),
+      },
+    ]),
+  );
+}
+
+function normalizeSession(session: PracticeSession): PracticeSession {
+  return {
+    ...session,
+    answers: (session.answers ?? []).map(
+      (answer: SessionAnswer): SessionAnswer => ({
+        questionId: answer.questionId,
+        text: answer.text ?? '',
+        secondsUsed: answer.secondsUsed ?? 0,
+        selfScore: answer.selfScore ?? null,
+        autoScore: answer.autoScore ?? null,
+        evaluation: answer.evaluation ?? null,
+      }),
+    ),
+  };
 }

@@ -14,6 +14,7 @@ export class ProgressPage {
   protected readonly practiced = this.store.practicedCount;
   protected readonly total = this.store.questions.length;
   protected readonly average = this.store.averageSelfScore;
+  protected readonly autoAverage = this.store.averageAutoScore;
   protected readonly completed = computed(() => this.store.completedSessions().length);
   protected readonly coverage = computed(() => Math.round((this.practiced() / this.total) * 100));
   protected readonly categoryLabel = categoryLabel;

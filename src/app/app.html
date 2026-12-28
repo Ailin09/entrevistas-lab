@@ -1,12 +1,16 @@
 <div class="shell" [class.menu-open]="menuOpen()">
-  <aside class="sidebar">
+  <header class="masthead">
     <a class="brand" routerLink="/" (click)="closeMenu()">
       <span class="brand-mark">EL</span>
       <span>
         <strong>EntrevistaLab</strong>
-        <small>Tu próxima entrevista empieza acá</small>
+        <small>Sala de ensayo · toma en vivo</small>
       </span>
     </a>
+
+    <button class="menu-btn" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()">
+      Menú
+    </button>
 
     <nav>
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Inicio</a>
@@ -16,21 +20,37 @@
       <a routerLink="/progreso" routerLinkActive="active" (click)="closeMenu()">Progreso</a>
     </nav>
 
-    <div class="sidebar-foot">
-      <p>{{ practicedCount() }} {{ practicedCount() === 1 ? 'pregunta practicada' : 'preguntas practicadas' }}</p>
-      <p>{{ completedCount() }} {{ completedCount() === 1 ? 'sesión cerrada' : 'sesiones cerradas' }}</p>
+    <div class="ambiance">
+      <label>
+        Tema
+        <select [value]="theme()" (change)="setTheme($any($event.target).value)">
+          @for (item of themes; track item.id) {
+            <option [value]="item.id">{{ item.label }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Ambiente
+        <select [value]="music()" (change)="setMusic($any($event.target).value)">
+          @for (item of tracks; track item.id) {
+            <option [value]="item.id">{{ item.label }}</option>
+          }
+        </select>
+      </label>
     </div>
-  </aside>
+  </header>
 
   <div class="workspace">
-    <header class="topbar">
-      <button class="menu-btn" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()">
-        Menú
-      </button>
+    <div class="session-bar">
       <div>
-        <p class="eyebrow">Práctica en español</p>
-        <h1>Hola, {{ displayName() }}</h1>
+        <p class="eyebrow">Candidata en sala</p>
+        <h1>{{ displayName() }}</h1>
       </div>
+      <p class="tally">
+        {{ practicedCount() }} {{ practicedCount() === 1 ? 'pregunta practicada' : 'preguntas practicadas' }}
+        ·
+        {{ completedCount() }} {{ completedCount() === 1 ? 'sesión cerrada' : 'sesiones cerradas' }}
+      </p>
       <form class="name-form" (submit)="$event.preventDefault(); saveName()">
         <label>
           Tu nombre
@@ -42,7 +62,7 @@
         </label>
         <button type="submit">Guardar</button>
       </form>
-    </header>
+    </div>
 
     <main>
       <router-outlet />

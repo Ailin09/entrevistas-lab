@@ -1,0 +1,22 @@
+<div class="box">
+  <div class="tools">
+    <button
+      type="button"
+      class="mic"
+      [class.on]="listening()"
+      [disabled]="disabled()"
+      (click)="toggleMic()"
+      [attr.aria-pressed]="listening()"
+    >
+      {{ listening() ? 'Detener micrófono' : 'Hablar' }}
+    </button>
+    <span>{{ micNote() }}</span>
+  </div>
+  <textarea
+    rows="8"
+    [value]="value()"
+    [disabled]="disabled()"
+    [placeholder]="placeholder()"
+    (input)="onInput($any($event.target).value)"
+  ></textarea>
+</div>

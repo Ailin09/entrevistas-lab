@@ -2,22 +2,14 @@ import { Component, OnDestroy, computed, effect, inject, signal, untracked } fro
 import { Router, RouterLink } from '@angular/router';
 import { categoryLabel, levelLabel } from '../../core/models/question.model';
 import { PracticeStore } from '../../core/services/practice.store';
-import {
-  InterviewerCue,
-  listeningCue,
-  nextCue,
-  nudgeCue,
-  openingCue,
-  practiceRevealCue,
-  questionCue,
-  timeCue,
-} from '../../core/utils/interviewer.script';
+import { InterviewerCue, openingCue, questionCue } from '../../core/utils/interviewer.script';
 import { formatDuration } from '../../core/utils/practice.utils';
+import { AnswerBox } from '../../shared/answer-box/answer-box';
 import { InterviewerPanel } from '../../shared/interviewer/interviewer';
 
 @Component({
   selector: 'app-interview',
-  imports: [RouterLink, InterviewerPanel],
+  imports: [RouterLink, InterviewerPanel, AnswerBox],
   templateUrl: './interview.html',
   styleUrl: './interview.scss',
 })
@@ -25,11 +17,9 @@ export class InterviewPage implements OnDestroy {
   private readonly store = inject(PracticeStore);
   private readonly router = inject(Router);
   private timerId: number | null = null;
-  private idleId: number | null = null;
   private cueId: number | null = null;
   private startedAt = Date.now();
   private lastTimerKey = '';
-  private warnedTime = false;
   private opened = false;
 
   protected readonly session = this.store.activeSession;
@@ -37,6 +27,7 @@ export class InterviewPage implements OnDestroy {
   protected readonly showGuide = signal(false);
   protected readonly questionReady = signal(false);
   protected readonly transitioning = signal(false);
+  protected readonly quiet = signal(false);
   protected readonly cue = signal<InterviewerCue>(openingCue('', 'entrevista'));
   protected readonly formatDuration = formatDuration;
   protected readonly categoryLabel = categoryLabel;
@@ -75,10 +66,8 @@ export class InterviewPage implements OnDestroy {
       }
       this.lastTimerKey = key;
       this.showGuide.set(false);
-      this.warnedTime = false;
       this.transitioning.set(false);
       this.stopTimer();
-      this.clearIdle();
 
       if (!session || !question) {
         this.questionReady.set(false);
@@ -100,7 +89,6 @@ export class InterviewPage implements OnDestroy {
 
   ngOnDestroy(): void {
     this.stopTimer();
-    this.clearIdle();
     this.clearCueTimer();
   }
 
@@ -114,14 +102,11 @@ export class InterviewPage implements OnDestroy {
       text: value,
       secondsUsed: Math.round((Date.now() - this.startedAt) / 1000),
     });
-    this.cue.set(listeningCue(value.trim().length > 0));
-    this.armIdle();
   }
 
   protected revealPracticeGuide(): void {
     if (this.session()?.mode === 'practica') {
       this.showGuide.set(true);
-      this.cue.set(practiceRevealCue());
     }
   }
 
@@ -140,8 +125,15 @@ export class InterviewPage implements OnDestroy {
     }
     this.transitioning.set(true);
     this.questionReady.set(false);
+    this.quiet.set(false);
     this.stopTimer();
-    this.cue.set(nextCue(this.isLast()));
+    this.cue.set({
+      mood: this.isLast() ? 'closing' : 'speaking',
+      status: this.isLast() ? 'Cerramos' : 'Siguiente',
+      message: this.isLast()
+        ? 'Gracias. Ahora revisamos juntos cómo respondiste.'
+        : 'Bien. Pasemos a la siguiente, sin apuro.',
+    });
     this.clearCueTimer();
     this.cueId = window.setTimeout(() => {
       if (this.isLast()) {
@@ -172,6 +164,7 @@ export class InterviewPage implements OnDestroy {
   ): void {
     this.questionReady.set(false);
     this.transitioning.set(false);
+    this.quiet.set(false);
     const name = this.store.profile().name;
     const first = !this.opened && index === 0;
     this.opened = true;
@@ -179,12 +172,16 @@ export class InterviewPage implements OnDestroy {
     this.clearCueTimer();
     this.cueId = window.setTimeout(() => {
       this.questionReady.set(true);
-      this.cue.set(listeningCue(this.currentAnswer().trim().length > 0));
-      this.armIdle();
+      this.quiet.set(true);
+      this.cue.set({
+        mood: 'waiting',
+        status: 'En silencio',
+        message: 'Tomate tu tiempo. Cuando termines, sigo yo.',
+      });
       if (timerEnabled) {
         this.startTimer(secondsPerQuestion);
       }
-    }, first ? 2200 : 1400);
+    }, first ? 1800 : 1100);
   }
 
   private startTimer(secondsPerQuestion: number): void {
@@ -197,36 +194,15 @@ export class InterviewPage implements OnDestroy {
           this.stopTimer();
           return 0;
         }
-        const next = value - 1;
-        if (next <= 15 && !this.warnedTime) {
-          this.warnedTime = true;
-          this.cue.set(timeCue());
-        }
-        return next;
+        return value - 1;
       });
     }, 1000);
-  }
-
-  private armIdle(): void {
-    this.clearIdle();
-    this.idleId = window.setTimeout(() => {
-      if (this.currentAnswer().trim().length === 0) {
-        this.cue.set(nudgeCue());
-      }
-    }, 8000);
   }
 
   private stopTimer(): void {
     if (this.timerId !== null) {
       window.clearInterval(this.timerId);
       this.timerId = null;
-    }
-  }
-
-  private clearIdle(): void {
-    if (this.idleId !== null) {
-      window.clearTimeout(this.idleId);
-      this.idleId = null;
     }
   }
 

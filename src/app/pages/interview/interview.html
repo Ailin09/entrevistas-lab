@@ -1,7 +1,12 @@
 @if (session(); as current) {
   @if (currentQuestion(); as question) {
     <div class="stage">
-      <app-interviewer [mood]="cue().mood" [status]="cue().status" [message]="cue().message" />
+      <app-interviewer
+        [mood]="cue().mood"
+        [status]="cue().status"
+        [message]="cue().message"
+        [quiet]="quiet()"
+      />
 
       <div class="stage-main">
         <section class="card meta">
@@ -23,28 +28,27 @@
           <section class="card prompt appear">
             <h2>{{ question.prompt }}</h2>
             @if (current.mode === 'entrevista') {
-              <p class="hintless">Camila no va a darte pistas. Respondé con lo que sepas y seguí.</p>
+              <p class="hintless">La entrevistadora no va a darte pistas. Respondé con lo que sepas y seguí.</p>
             }
           </section>
 
           <section class="card appear delay">
-            <label>
-              Tu respuesta
-              <textarea
-                rows="10"
+            <div class="answer-field">
+              <span>Tu respuesta</span>
+              <app-answer-box
                 [value]="currentAnswer()"
                 [disabled]="transitioning()"
-                (input)="onDraft($any($event.target).value)"
                 placeholder="Hablá o escribí como en la entrevista real."
-              ></textarea>
-            </label>
+                (valueChange)="onDraft($event)"
+              />
+            </div>
             @if (current.mode === 'practica') {
               <button type="button" (click)="revealPracticeGuide()">Ver guía de esta pregunta</button>
             }
           </section>
         } @else {
           <section class="card waiting appear">
-            <p>{{ transitioning() ? 'Camila está pasando a la siguiente pregunta…' : 'Camila está por hacerte la pregunta…' }}</p>
+            <p>{{ transitioning() ? 'La entrevistadora está pasando a la siguiente pregunta…' : 'La entrevistadora está por hacerte la pregunta…' }}</p>
           </section>
         }
 

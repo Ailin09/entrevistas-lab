@@ -2,20 +2,17 @@ import { Component, OnDestroy, computed, effect, inject, signal, untracked } fro
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
+import { AnswerEvaluation } from '../../core/models/practice.model';
 import { categoryLabel, kindLabel, levelLabel } from '../../core/models/question.model';
 import { PracticeStore } from '../../core/services/practice.store';
-import {
-  InterviewerCue,
-  listeningCue,
-  openingCue,
-  practiceRevealCue,
-} from '../../core/utils/interviewer.script';
+import { InterviewerCue } from '../../core/utils/interviewer.script';
 import { formatDuration } from '../../core/utils/practice.utils';
+import { AnswerBox } from '../../shared/answer-box/answer-box';
 import { InterviewerPanel } from '../../shared/interviewer/interviewer';
 
 @Component({
   selector: 'app-practice',
-  imports: [RouterLink, InterviewerPanel],
+  imports: [RouterLink, InterviewerPanel, AnswerBox],
   templateUrl: './practice.html',
   styleUrl: './practice.scss',
 })
@@ -34,8 +31,14 @@ export class PracticePage implements OnDestroy {
   protected readonly timerOn = signal(false);
   protected readonly remaining = signal(0);
   protected readonly selfScore = signal<number | null>(null);
+  protected readonly evaluation = signal<AnswerEvaluation | null>(null);
   protected readonly savedNote = signal('');
-  protected readonly cue = signal<InterviewerCue>(openingCue('', 'practica'));
+  protected readonly quiet = signal(true);
+  protected readonly cue = signal<InterviewerCue>({
+    mood: 'waiting',
+    status: 'En silencio',
+    message: 'Tomate tu tiempo. Cuando termines, te dejo mi devolución.',
+  });
 
   protected readonly categoryLabel = categoryLabel;
   protected readonly levelLabel = levelLabel;
@@ -53,6 +56,7 @@ export class PracticePage implements OnDestroy {
           this.draft.set('');
           this.revealed.set(false);
           this.selfScore.set(null);
+          this.evaluation.set(null);
           this.remaining.set(0);
           return;
         }
@@ -60,11 +64,21 @@ export class PracticePage implements OnDestroy {
         this.draft.set(saved?.text ?? '');
         this.revealed.set(saved?.revealed ?? false);
         this.selfScore.set(saved?.selfScore ?? null);
+        this.evaluation.set(saved?.evaluation ?? null);
         this.remaining.set(question.recommendedSeconds);
+        this.quiet.set(true);
         this.cue.set(
-          saved?.revealed
-            ? practiceRevealCue()
-            : openingCue(this.store.profile().name, 'practica'),
+          saved?.evaluation
+            ? {
+                mood: 'speaking',
+                status: `Evaluación ${saved.evaluation.score}/5`,
+                message: saved.evaluation.summary,
+              }
+            : {
+                mood: 'waiting',
+                status: 'En silencio',
+                message: 'Tomate tu tiempo. Cuando termines, te dejo mi devolución.',
+              },
         );
       });
     });
@@ -83,7 +97,6 @@ export class PracticePage implements OnDestroy {
         selfScore: this.selfScore(),
       });
       this.savedNote.set('Borrador guardado');
-      this.cue.set(listeningCue(value.trim().length > 0));
     }
   }
 
@@ -111,17 +124,23 @@ export class PracticePage implements OnDestroy {
     }, 1000);
   }
 
-  protected revealGuide(): void {
+  protected evaluate(): void {
     const question = this.question();
     if (!question) {
       return;
     }
+    this.store.evaluateQuestion(question.id, this.draft());
+    const saved = this.store.getSavedAnswer(question.id);
     this.revealed.set(true);
-    this.store.saveAnswer(question.id, this.draft(), {
-      revealed: true,
-      selfScore: this.selfScore(),
-    });
-    this.cue.set(practiceRevealCue());
+    this.evaluation.set(saved?.evaluation ?? null);
+    this.quiet.set(true);
+    if (saved?.evaluation) {
+      this.cue.set({
+        mood: 'speaking',
+        status: `Evaluación ${saved.evaluation.score}/5`,
+        message: saved.evaluation.summary,
+      });
+    }
   }
 
   protected rate(score: number): void {

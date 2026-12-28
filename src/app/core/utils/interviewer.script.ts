@@ -6,8 +6,8 @@ export interface InterviewerCue {
   message: string;
 }
 
-export const INTERVIEWER_NAME = 'Camila';
-export const INTERVIEWER_ROLE = 'Entrevistadora';
+export const INTERVIEWER_NAME = 'Entrevistadora';
+export const INTERVIEWER_ROLE = 'Cabina de entrevista';
 
 export function openingCue(candidateName: string, mode: 'entrevista' | 'practica'): InterviewerCue {
   const name = candidateName.trim() || 'hola';
@@ -22,7 +22,7 @@ export function openingCue(candidateName: string, mode: 'entrevista' | 'practica
   return {
     mood: 'speaking',
     status: 'En llamada',
-    message: `${capitalize(name)}, soy Camila. Voy a hacerte unas preguntas, de a una. Tomate un momento y respondé como en la entrevista real.`,
+    message: `${capitalize(name)}, soy tu entrevistadora. Voy a hacerte unas preguntas, de a una. Tomate un momento y respondé como en la entrevista real.`,
   };
 }
 

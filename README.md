@@ -11,9 +11,13 @@ Aplicación para practicar entrevistas laborales de tecnología, en español. In
 - Preguntas técnicas, capciosas, de razonamiento y humanas
 - Simulador con preguntas aleatorias
 - Modo entrevista: una pregunta a la vez, sin pistas
+- La entrevistadora presenta la pregunta y después queda en silencio mientras respondés
+- Evaluación automática según los conceptos de tu respuesta, más autoevaluación
 - Temporizador por pregunta
-- Espacio para escribir y guardar respuestas
+- Espacio para escribir, dictar con el micrófono y guardar respuestas
 - Guía posterior con conceptos, ejemplos y una respuesta de referencia
+- Temas claro, oscuro, selva y mar
+- Música de ambiente: lluvia, mar o bosque
 - Historial y progreso persistidos en LocalStorage
 
 ## Stack

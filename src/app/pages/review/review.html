@@ -2,8 +2,9 @@
   <section class="card summary">
     <h2>Revisión de la sesión</h2>
     <p>
-      {{ current.answers.length }} preguntas ·
+      {{ current.answers.length }} {{ current.answers.length === 1 ? 'pregunta' : 'preguntas' }} ·
       {{ current.mode === 'entrevista' ? 'Modo entrevista' : 'Práctica guiada' }} ·
+      Evaluación de la entrevistadora: {{ autoScore() ?? 'sin evaluar' }} ·
       Autoevaluación: {{ score() ?? 'sin puntuar' }}
     </p>
     <a routerLink="/historial">Ver historial</a>
@@ -15,6 +16,18 @@
         <small>{{ categoryLabel(item.category) }} · {{ levelLabel(item.level) }}</small>
         <h3>{{ item.prompt }}</h3>
         <p class="yours"><strong>Tu respuesta:</strong> {{ answer.text || 'Sin respuesta' }}</p>
+        @if (answer.evaluation; as result) {
+          <section class="evaluation">
+            <h4>Evaluación de la entrevistadora · {{ result.score }}/5</h4>
+            <p>{{ result.summary }}</p>
+            @if (result.covered.length) {
+              <p><strong>Apareció:</strong> {{ result.covered.join(', ') }}</p>
+            }
+            @if (result.missing.length) {
+              <p><strong>Conviene sumar:</strong> {{ result.missing.join(', ') }}</p>
+            }
+          </section>
+        }
         <h4>Qué debería incluir</h4>
         @for (concept of item.concepts; track concept.title) {
           <section>
@@ -25,7 +38,7 @@
         }
         <p><strong>Ejemplo:</strong> {{ item.sampleAnswer }}</p>
         <div class="score">
-          <span>Autoevaluación</span>
+          <span>Tu autoevaluación</span>
           @for (score of [1, 2, 3, 4, 5]; track score) {
             <button type="button" [class.active]="answer.selfScore === score" (click)="rate(item.id, score)">
               {{ score }}

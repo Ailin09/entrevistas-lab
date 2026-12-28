@@ -7,8 +7,9 @@
 
 .card {
   background: var(--bg-elevated);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--line);
   padding: 20px;
   margin-bottom: 16px;
 }
@@ -39,33 +40,31 @@ small,
   flex-wrap: wrap;
 }
 
-button,
-textarea {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: white;
-}
-
 button {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  border-width: 2px;
+  background: var(--control-bg);
+  color: var(--ink);
   padding: 10px 14px;
 }
 
 .primary,
 .score button.active {
   background: var(--ink);
-  color: white;
+  color: var(--on-ink);
   border-color: var(--ink);
 }
 
-label {
+label,
+.answer-field {
   display: grid;
   gap: 8px;
 }
 
-textarea {
-  width: 100%;
-  padding: 12px;
-  resize: vertical;
+.evaluation {
+  background: var(--forest-soft);
+  animation: stamp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .guide article {
@@ -75,9 +74,10 @@ textarea {
 
 pre {
   white-space: pre-wrap;
-  background: #f6f0e6;
+  background: var(--code-bg);
   padding: 10px;
-  border-radius: 12px;
+  border-radius: 0;
+  border-width: 2px;
 }
 
 .missing {
@@ -87,6 +87,17 @@ pre {
 .card,
 .stage {
   animation: rise 0.4s ease both;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(0.96) rotate(-1.2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes rise {
@@ -108,7 +119,8 @@ pre {
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .stage {
+  .stage,
+  .evaluation {
     animation: none;
   }
 }

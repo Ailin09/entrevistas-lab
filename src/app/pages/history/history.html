@@ -10,7 +10,7 @@
         <small>{{ session.startedAt | date: 'dd/MM/yyyy HH:mm' }}</small>
         <h3>{{ session.mode === 'entrevista' ? 'Entrevista' : 'Práctica guiada' }}</h3>
         <p>
-          {{ topics(session) }} · {{ session.questionIds.length }} preguntas ·
+          {{ topics(session) }} · {{ session.questionIds.length }} {{ session.questionIds.length === 1 ? 'pregunta' : 'preguntas' }} ·
           {{ progress(session.id) }}% respondido ·
           {{ session.finishedAt ? 'Cerrada' : 'En curso' }}
           @if (session.finishedAt) {

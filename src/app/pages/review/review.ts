@@ -24,6 +24,11 @@ export class ReviewPage {
     return session ? this.store.scoreOf(session) : null;
   }
 
+  protected autoScore(): number | null {
+    const session = this.session();
+    return session ? this.store.autoScoreOf(session) : null;
+  }
+
   protected question(id: string) {
     return this.store.getQuestion(id);
   }

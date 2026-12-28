@@ -10,7 +10,7 @@ describe('interviewer script', () => {
   it('opens the interview as a live conversation', () => {
     const cue = openingCue('Lucía', 'entrevista');
     expect(cue.message).toContain('Lucía');
-    expect(cue.message).toContain('Camila');
+    expect(cue.message).toContain('entrevistadora');
     expect(cue.status).toBe('En llamada');
   });
 
