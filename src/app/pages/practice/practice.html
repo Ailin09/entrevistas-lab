@@ -40,7 +40,7 @@
 
       @if (evaluation(); as result) {
         <section class="card evaluation">
-          <h3>Evaluación de Nora · {{ result.score }}/5</h3>
+          <h3>Evaluación de la entrevistadora · {{ result.score }}/5</h3>
           <p>{{ result.summary }}</p>
           @if (result.covered.length) {
             <p><strong>Apareció:</strong> {{ result.covered.join(', ') }}</p>

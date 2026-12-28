@@ -4,7 +4,7 @@
     <p>
       {{ current.answers.length }} {{ current.answers.length === 1 ? 'pregunta' : 'preguntas' }} ·
       {{ current.mode === 'entrevista' ? 'Modo entrevista' : 'Práctica guiada' }} ·
-      Evaluación de Nora: {{ autoScore() ?? 'sin evaluar' }} ·
+      Evaluación de la entrevistadora: {{ autoScore() ?? 'sin evaluar' }} ·
       Autoevaluación: {{ score() ?? 'sin puntuar' }}
     </p>
     <a routerLink="/historial">Ver historial</a>
@@ -18,7 +18,7 @@
         <p class="yours"><strong>Tu respuesta:</strong> {{ answer.text || 'Sin respuesta' }}</p>
         @if (answer.evaluation; as result) {
           <section class="evaluation">
-            <h4>Evaluación de Nora · {{ result.score }}/5</h4>
+            <h4>Evaluación de la entrevistadora · {{ result.score }}/5</h4>
             <p>{{ result.summary }}</p>
             @if (result.covered.length) {
               <p><strong>Apareció:</strong> {{ result.covered.join(', ') }}</p>

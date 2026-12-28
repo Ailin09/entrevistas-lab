@@ -11,7 +11,7 @@ Aplicación para practicar entrevistas laborales de tecnología, en español. In
 - Preguntas técnicas, capciosas, de razonamiento y humanas
 - Simulador con preguntas aleatorias
 - Modo entrevista: una pregunta a la vez, sin pistas
-- Nora Varela presenta la pregunta y después queda en silencio mientras respondés
+- La entrevistadora presenta la pregunta y después queda en silencio mientras respondés
 - Evaluación automática según los conceptos de tu respuesta, más autoevaluación
 - Temporizador por pregunta
 - Espacio para escribir, dictar con el micrófono y guardar respuestas
