@@ -1,0 +1,27 @@
+<aside class="room" [attr.data-mood]="mood()">
+  <div class="presence">
+    <div class="avatar" aria-hidden="true">
+      <span class="hair"></span>
+      <span class="face">
+        <span class="eye left"></span>
+        <span class="eye right"></span>
+        <span class="smile"></span>
+      </span>
+      <span class="live"></span>
+    </div>
+    <div>
+      <strong>{{ name }}</strong>
+      <small>{{ role }}</small>
+      <p class="status">{{ status() }}</p>
+    </div>
+  </div>
+
+  <div class="bubble" aria-live="polite">
+    <p>{{ visibleText() }}<span class="caret" [class.on]="typing()"></span></p>
+    @if (mood() === 'listening') {
+      <div class="dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    }
+  </div>
+</aside>

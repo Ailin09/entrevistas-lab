@@ -1,58 +1,73 @@
 @if (session(); as current) {
   @if (currentQuestion(); as question) {
-    <section class="card meta">
-      <div>
-        <small>
-          {{ current.mode === 'entrevista' ? 'Modo entrevista' : 'Práctica guiada' }} ·
-          Pregunta {{ current.currentIndex + 1 }} de {{ current.questionIds.length }}
-        </small>
-        <p>{{ categoryLabel(question.category) }} · {{ levelLabel(question.level) }}</p>
-      </div>
-      @if (current.timerEnabled) {
-        <strong [class.danger]="remaining() <= 15">{{ formatDuration(remaining()) }}</strong>
-      }
-    </section>
+    <div class="stage">
+      <app-interviewer [mood]="cue().mood" [status]="cue().status" [message]="cue().message" />
 
-    <section class="card prompt">
-      <h2>{{ question.prompt }}</h2>
-      @if (current.mode === 'entrevista') {
-        <p class="hintless">Sin pistas. Respondé con lo que sepas y seguí.</p>
-      }
-    </section>
+      <div class="stage-main">
+        <section class="card meta">
+          <div>
+            <small>
+              {{ current.mode === 'entrevista' ? 'Modo entrevista' : 'Práctica guiada' }} ·
+              Pregunta {{ current.currentIndex + 1 }} de {{ current.questionIds.length }}
+            </small>
+            <p>{{ categoryLabel(question.category) }} · {{ levelLabel(question.level) }}</p>
+          </div>
+          @if (current.timerEnabled) {
+            <strong [class.danger]="remaining() <= 15" [class.tick]="remaining() <= 15">
+              {{ formatDuration(remaining()) }}
+            </strong>
+          }
+        </section>
 
-    <section class="card">
-      <label>
-        Tu respuesta
-        <textarea
-          rows="10"
-          [value]="currentAnswer()"
-          (input)="onDraft($any($event.target).value)"
-          placeholder="Hablá o escribí como en la entrevista real."
-        ></textarea>
-      </label>
-      @if (current.mode === 'practica') {
-        <button type="button" (click)="revealPracticeGuide()">Ver guía de esta pregunta</button>
-      }
-    </section>
+        @if (questionReady()) {
+          <section class="card prompt appear">
+            <h2>{{ question.prompt }}</h2>
+            @if (current.mode === 'entrevista') {
+              <p class="hintless">Camila no va a darte pistas. Respondé con lo que sepas y seguí.</p>
+            }
+          </section>
 
-    @if (showGuide() && current.mode === 'practica') {
-      <section class="card guide">
-        <h3>Conceptos para una buena respuesta</h3>
-        @for (concept of question.concepts; track concept.title) {
-          <article>
-            <h4>{{ concept.title }}</h4>
-            <p>{{ concept.explanation }}</p>
-            <pre>{{ concept.example }}</pre>
-          </article>
+          <section class="card appear delay">
+            <label>
+              Tu respuesta
+              <textarea
+                rows="10"
+                [value]="currentAnswer()"
+                [disabled]="transitioning()"
+                (input)="onDraft($any($event.target).value)"
+                placeholder="Hablá o escribí como en la entrevista real."
+              ></textarea>
+            </label>
+            @if (current.mode === 'practica') {
+              <button type="button" (click)="revealPracticeGuide()">Ver guía de esta pregunta</button>
+            }
+          </section>
+        } @else {
+          <section class="card waiting appear">
+            <p>{{ transitioning() ? 'Camila está pasando a la siguiente pregunta…' : 'Camila está por hacerte la pregunta…' }}</p>
+          </section>
         }
-      </section>
-    }
 
-    <div class="nav">
-      <button type="button" (click)="previous()" [disabled]="current.currentIndex === 0">Anterior</button>
-      <button class="primary" type="button" (click)="next()">
-        {{ isLast() ? 'Cerrar y revisar' : 'Siguiente' }}
-      </button>
+        @if (showGuide() && current.mode === 'practica') {
+          <section class="card guide appear">
+            <h3>Conceptos para una buena respuesta</h3>
+            @for (concept of question.concepts; track concept.title) {
+              <article>
+                <h4>{{ concept.title }}</h4>
+                <p>{{ concept.explanation }}</p>
+                <pre>{{ concept.example }}</pre>
+              </article>
+            }
+          </section>
+        }
+
+        <div class="nav">
+          <button type="button" (click)="previous()" [disabled]="current.currentIndex === 0 || transitioning()">Anterior</button>
+          <button class="primary" type="button" (click)="next()" [disabled]="!questionReady() || transitioning()">
+            {{ isLast() ? 'Cerrar y revisar' : 'Siguiente' }}
+          </button>
+        </div>
+      </div>
     </div>
   }
 } @else {

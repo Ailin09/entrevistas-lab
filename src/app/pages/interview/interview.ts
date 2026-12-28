@@ -1,12 +1,23 @@
-import { Component, OnDestroy, computed, effect, inject, signal } from '@angular/core';
+import { Component, OnDestroy, computed, effect, inject, signal, untracked } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { categoryLabel, levelLabel } from '../../core/models/question.model';
 import { PracticeStore } from '../../core/services/practice.store';
+import {
+  InterviewerCue,
+  listeningCue,
+  nextCue,
+  nudgeCue,
+  openingCue,
+  practiceRevealCue,
+  questionCue,
+  timeCue,
+} from '../../core/utils/interviewer.script';
 import { formatDuration } from '../../core/utils/practice.utils';
+import { InterviewerPanel } from '../../shared/interviewer/interviewer';
 
 @Component({
   selector: 'app-interview',
-  imports: [RouterLink],
+  imports: [RouterLink, InterviewerPanel],
   templateUrl: './interview.html',
   styleUrl: './interview.scss',
 })
@@ -14,12 +25,19 @@ export class InterviewPage implements OnDestroy {
   private readonly store = inject(PracticeStore);
   private readonly router = inject(Router);
   private timerId: number | null = null;
+  private idleId: number | null = null;
+  private cueId: number | null = null;
   private startedAt = Date.now();
   private lastTimerKey = '';
+  private warnedTime = false;
+  private opened = false;
 
   protected readonly session = this.store.activeSession;
   protected readonly remaining = signal(0);
   protected readonly showGuide = signal(false);
+  protected readonly questionReady = signal(false);
+  protected readonly transitioning = signal(false);
+  protected readonly cue = signal<InterviewerCue>(openingCue('', 'entrevista'));
   protected readonly formatDuration = formatDuration;
   protected readonly categoryLabel = categoryLabel;
   protected readonly levelLabel = levelLabel;
@@ -57,27 +75,33 @@ export class InterviewPage implements OnDestroy {
       }
       this.lastTimerKey = key;
       this.showGuide.set(false);
+      this.warnedTime = false;
+      this.transitioning.set(false);
       this.stopTimer();
-      if (!session || !question || !session.timerEnabled) {
-        this.remaining.set(session?.secondsPerQuestion ?? 0);
+      this.clearIdle();
+
+      if (!session || !question) {
+        this.questionReady.set(false);
         return;
       }
+
       this.remaining.set(session.secondsPerQuestion);
-      this.startedAt = Date.now();
-      this.timerId = window.setInterval(() => {
-        this.remaining.update((value) => {
-          if (value <= 1) {
-            this.stopTimer();
-            return 0;
-          }
-          return value - 1;
-        });
-      }, 1000);
+      untracked(() =>
+        this.beginQuestion(
+          session.mode,
+          session.currentIndex,
+          session.questionIds.length,
+          session.timerEnabled,
+          session.secondsPerQuestion,
+        ),
+      );
     });
   }
 
   ngOnDestroy(): void {
     this.stopTimer();
+    this.clearIdle();
+    this.clearCueTimer();
   }
 
   protected onDraft(value: string): void {
@@ -90,17 +114,20 @@ export class InterviewPage implements OnDestroy {
       text: value,
       secondsUsed: Math.round((Date.now() - this.startedAt) / 1000),
     });
+    this.cue.set(listeningCue(value.trim().length > 0));
+    this.armIdle();
   }
 
   protected revealPracticeGuide(): void {
     if (this.session()?.mode === 'practica') {
       this.showGuide.set(true);
+      this.cue.set(practiceRevealCue());
     }
   }
 
   protected previous(): void {
     const session = this.session();
-    if (!session) {
+    if (!session || this.transitioning()) {
       return;
     }
     this.store.setSessionIndex(session.id, session.currentIndex - 1);
@@ -108,14 +135,21 @@ export class InterviewPage implements OnDestroy {
 
   protected next(): void {
     const session = this.session();
-    if (!session) {
+    if (!session || this.transitioning() || !this.questionReady()) {
       return;
     }
-    if (this.isLast()) {
-      this.finish();
-      return;
-    }
-    this.store.setSessionIndex(session.id, session.currentIndex + 1);
+    this.transitioning.set(true);
+    this.questionReady.set(false);
+    this.stopTimer();
+    this.cue.set(nextCue(this.isLast()));
+    this.clearCueTimer();
+    this.cueId = window.setTimeout(() => {
+      if (this.isLast()) {
+        this.finish();
+        return;
+      }
+      this.store.setSessionIndex(session.id, session.currentIndex + 1);
+    }, 700);
   }
 
   protected finish(): void {
@@ -129,10 +163,77 @@ export class InterviewPage implements OnDestroy {
     }
   }
 
+  private beginQuestion(
+    mode: 'entrevista' | 'practica',
+    index: number,
+    total: number,
+    timerEnabled: boolean,
+    secondsPerQuestion: number,
+  ): void {
+    this.questionReady.set(false);
+    this.transitioning.set(false);
+    const name = this.store.profile().name;
+    const first = !this.opened && index === 0;
+    this.opened = true;
+    this.cue.set(first ? openingCue(name, mode) : questionCue(index, total, mode));
+    this.clearCueTimer();
+    this.cueId = window.setTimeout(() => {
+      this.questionReady.set(true);
+      this.cue.set(listeningCue(this.currentAnswer().trim().length > 0));
+      this.armIdle();
+      if (timerEnabled) {
+        this.startTimer(secondsPerQuestion);
+      }
+    }, first ? 2200 : 1400);
+  }
+
+  private startTimer(secondsPerQuestion: number): void {
+    this.stopTimer();
+    this.remaining.set(secondsPerQuestion);
+    this.startedAt = Date.now();
+    this.timerId = window.setInterval(() => {
+      this.remaining.update((value) => {
+        if (value <= 1) {
+          this.stopTimer();
+          return 0;
+        }
+        const next = value - 1;
+        if (next <= 15 && !this.warnedTime) {
+          this.warnedTime = true;
+          this.cue.set(timeCue());
+        }
+        return next;
+      });
+    }, 1000);
+  }
+
+  private armIdle(): void {
+    this.clearIdle();
+    this.idleId = window.setTimeout(() => {
+      if (this.currentAnswer().trim().length === 0) {
+        this.cue.set(nudgeCue());
+      }
+    }, 8000);
+  }
+
   private stopTimer(): void {
     if (this.timerId !== null) {
       window.clearInterval(this.timerId);
       this.timerId = null;
+    }
+  }
+
+  private clearIdle(): void {
+    if (this.idleId !== null) {
+      window.clearTimeout(this.idleId);
+      this.idleId = null;
+    }
+  }
+
+  private clearCueTimer(): void {
+    if (this.cueId !== null) {
+      window.clearTimeout(this.cueId);
+      this.cueId = null;
     }
   }
 }

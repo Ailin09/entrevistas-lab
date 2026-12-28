@@ -1,6 +1,9 @@
 @if (question(); as item) {
   <a class="back" routerLink="/banco">Volver al banco</a>
 
+  <div class="stage">
+    <app-interviewer [mood]="cue().mood" [status]="cue().status" [message]="cue().message" />
+    <div>
   <section class="card prompt">
     <small>
       {{ categoryLabel(item.category) }} · {{ levelLabel(item.level) }} · {{ kindLabel(item.kind) }}
@@ -53,6 +56,8 @@
       </div>
     </section>
   }
+    </div>
+  </div>
 } @else {
   <p class="card missing">No encontramos esa pregunta. <a routerLink="/banco">Volver al banco</a></p>
 }

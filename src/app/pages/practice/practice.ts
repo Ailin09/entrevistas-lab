@@ -4,11 +4,18 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { categoryLabel, kindLabel, levelLabel } from '../../core/models/question.model';
 import { PracticeStore } from '../../core/services/practice.store';
+import {
+  InterviewerCue,
+  listeningCue,
+  openingCue,
+  practiceRevealCue,
+} from '../../core/utils/interviewer.script';
 import { formatDuration } from '../../core/utils/practice.utils';
+import { InterviewerPanel } from '../../shared/interviewer/interviewer';
 
 @Component({
   selector: 'app-practice',
-  imports: [RouterLink],
+  imports: [RouterLink, InterviewerPanel],
   templateUrl: './practice.html',
   styleUrl: './practice.scss',
 })
@@ -28,6 +35,7 @@ export class PracticePage implements OnDestroy {
   protected readonly remaining = signal(0);
   protected readonly selfScore = signal<number | null>(null);
   protected readonly savedNote = signal('');
+  protected readonly cue = signal<InterviewerCue>(openingCue('', 'practica'));
 
   protected readonly categoryLabel = categoryLabel;
   protected readonly levelLabel = levelLabel;
@@ -53,6 +61,11 @@ export class PracticePage implements OnDestroy {
         this.revealed.set(saved?.revealed ?? false);
         this.selfScore.set(saved?.selfScore ?? null);
         this.remaining.set(question.recommendedSeconds);
+        this.cue.set(
+          saved?.revealed
+            ? practiceRevealCue()
+            : openingCue(this.store.profile().name, 'practica'),
+        );
       });
     });
   }
@@ -70,6 +83,7 @@ export class PracticePage implements OnDestroy {
         selfScore: this.selfScore(),
       });
       this.savedNote.set('Borrador guardado');
+      this.cue.set(listeningCue(value.trim().length > 0));
     }
   }
 
@@ -107,6 +121,7 @@ export class PracticePage implements OnDestroy {
       revealed: true,
       selfScore: this.selfScore(),
     });
+    this.cue.set(practiceRevealCue());
   }
 
   protected rate(score: number): void {
