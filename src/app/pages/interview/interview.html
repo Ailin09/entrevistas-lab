@@ -1,7 +1,12 @@
 @if (session(); as current) {
   @if (currentQuestion(); as question) {
     <div class="stage">
-      <app-interviewer [mood]="cue().mood" [status]="cue().status" [message]="cue().message" />
+      <app-interviewer
+        [mood]="cue().mood"
+        [status]="cue().status"
+        [message]="cue().message"
+        [quiet]="quiet()"
+      />
 
       <div class="stage-main">
         <section class="card meta">
@@ -30,13 +35,12 @@
           <section class="card appear delay">
             <label>
               Tu respuesta
-              <textarea
-                rows="10"
+              <app-answer-box
                 [value]="currentAnswer()"
                 [disabled]="transitioning()"
-                (input)="onDraft($any($event.target).value)"
                 placeholder="Hablá o escribí como en la entrevista real."
-              ></textarea>
+                (valueChange)="onDraft($event)"
+              />
             </label>
             @if (current.mode === 'practica') {
               <button type="button" (click)="revealPracticeGuide()">Ver guía de esta pregunta</button>

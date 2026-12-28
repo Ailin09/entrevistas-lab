@@ -2,11 +2,20 @@ import { CategoryId, Level, QuestionKind } from './question.model';
 
 export type SessionMode = 'practica' | 'entrevista';
 
+export interface AnswerEvaluation {
+  score: number;
+  summary: string;
+  covered: string[];
+  missing: string[];
+}
+
 export interface SavedAnswer {
   questionId: string;
   text: string;
   updatedAt: string;
   selfScore: number | null;
+  autoScore: number | null;
+  evaluation: AnswerEvaluation | null;
   revealed: boolean;
 }
 
@@ -15,6 +24,8 @@ export interface SessionAnswer {
   text: string;
   secondsUsed: number;
   selfScore: number | null;
+  autoScore: number | null;
+  evaluation: AnswerEvaluation | null;
 }
 
 export interface PracticeSession {
@@ -41,4 +52,13 @@ export interface AppState {
   answers: Record<string, SavedAnswer>;
   sessions: PracticeSession[];
   activeSessionId: string | null;
+}
+
+export type ThemeId = 'claro' | 'oscuro' | 'selva' | 'mar';
+export type MusicId = 'off' | 'lluvia' | 'mar' | 'bosque';
+
+export interface UiPrefs {
+  theme: ThemeId;
+  music: MusicId;
+  volume: number;
 }

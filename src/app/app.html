@@ -31,6 +31,24 @@
         <p class="eyebrow">Práctica en español</p>
         <h1>Hola, {{ displayName() }}</h1>
       </div>
+      <div class="ambiance">
+        <label>
+          Tema
+          <select [value]="theme()" (change)="setTheme($any($event.target).value)">
+            @for (item of themes; track item.id) {
+              <option [value]="item.id">{{ item.label }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Ambiente
+          <select [value]="music()" (change)="setMusic($any($event.target).value)">
+            @for (item of tracks; track item.id) {
+              <option [value]="item.id">{{ item.label }}</option>
+            }
+          </select>
+        </label>
+      </div>
       <form class="name-form" (submit)="$event.preventDefault(); saveName()">
         <label>
           Tu nombre

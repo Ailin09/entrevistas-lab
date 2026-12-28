@@ -51,5 +51,19 @@ describe('PracticeStore', () => {
     store.finishSession(session!.id);
     expect(store.completedSessions()).toHaveLength(1);
     expect(store.activeSession()).toBeNull();
+    expect(store.completedSessions()[0]?.answers[0]?.evaluation?.score).toBe(1);
+  });
+
+  it('lets Camila evaluate a saved practice answer', () => {
+    const store = TestBed.inject(PracticeStore);
+    store.evaluateQuestion(
+      'js-01',
+      'var tiene alcance de función. let y const tienen alcance de bloque. const no permite reasignar el binding. let y const tienen zona muerta temporal.',
+    );
+
+    const saved = store.getSavedAnswer('js-01');
+    expect(saved?.revealed).toBe(true);
+    expect(saved?.evaluation?.score).toBeGreaterThanOrEqual(3);
+    expect(saved?.autoScore).toBe(saved?.evaluation?.score);
   });
 });

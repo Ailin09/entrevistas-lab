@@ -17,7 +17,7 @@ small,
 
 pre {
   white-space: pre-wrap;
-  background: #f6f0e6;
+  background: var(--code-bg);
   padding: 10px;
   border-radius: 12px;
 }
@@ -29,14 +29,31 @@ pre {
   flex-wrap: wrap;
 }
 
+.evaluation {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--forest-soft);
+}
+
+.evaluation h4,
+.card h4 {
+  margin: 0 0 8px;
+}
+
+.evaluation p + p {
+  margin-top: 8px;
+}
+
 button {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 8px 10px;
-  background: white;
+  background: var(--control-bg);
+  color: var(--ink);
 }
 
 button.active {
   background: var(--ink);
-  color: white;
+  color: var(--on-ink);
 }

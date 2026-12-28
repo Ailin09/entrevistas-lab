@@ -10,6 +10,7 @@ export class InterviewerPanel implements OnDestroy {
   readonly mood = input<InterviewerMood>('waiting');
   readonly status = input('En llamada');
   readonly message = input('');
+  readonly quiet = input(false);
 
   protected readonly name = INTERVIEWER_NAME;
   protected readonly role = INTERVIEWER_ROLE;
@@ -21,6 +22,12 @@ export class InterviewerPanel implements OnDestroy {
   constructor() {
     effect(() => {
       const message = this.message();
+      if (this.quiet()) {
+        this.stopTyping();
+        this.visibleText.set(message);
+        this.typing.set(false);
+        return;
+      }
       this.startTyping(message);
     });
   }

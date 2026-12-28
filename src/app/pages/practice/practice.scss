@@ -39,21 +39,18 @@ small,
   flex-wrap: wrap;
 }
 
-button,
-textarea {
+button {
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: white;
-}
-
-button {
+  background: var(--control-bg);
+  color: var(--ink);
   padding: 10px 14px;
 }
 
 .primary,
 .score button.active {
   background: var(--ink);
-  color: white;
+  color: var(--on-ink);
   border-color: var(--ink);
 }
 
@@ -62,10 +59,9 @@ label {
   gap: 8px;
 }
 
-textarea {
-  width: 100%;
-  padding: 12px;
-  resize: vertical;
+.evaluation {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--forest-soft) 70%, var(--bg-elevated)), var(--bg-elevated));
 }
 
 .guide article {
@@ -75,7 +71,7 @@ textarea {
 
 pre {
   white-space: pre-wrap;
-  background: #f6f0e6;
+  background: var(--code-bg);
   padding: 10px;
   border-radius: 12px;
 }

@@ -36,13 +36,14 @@ input[type='number'] {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 8px 12px;
-  background: white;
+  background: var(--control-bg);
+  color: var(--ink);
 }
 
 .chips button.on,
 .primary {
   background: var(--ink);
-  color: white;
+  color: var(--on-ink);
   border-color: var(--ink);
 }
 

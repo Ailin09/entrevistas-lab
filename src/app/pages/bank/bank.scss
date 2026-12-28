@@ -24,7 +24,7 @@ select {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 10px 12px;
-  background: white;
+  background: var(--control-bg);
   color: var(--ink);
 }
 

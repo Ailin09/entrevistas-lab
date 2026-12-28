@@ -35,7 +35,10 @@ export class HistoryPage {
   }
 
   protected score(session: PracticeSession): string {
-    const value = this.store.scoreOf(session);
-    return value === null ? 'sin puntuar' : `nota ${value}`;
+    const auto = this.store.autoScoreOf(session);
+    const self = this.store.scoreOf(session);
+    const camila = auto === null ? 'Camila sin evaluar' : `Camila ${auto}`;
+    const mine = self === null ? 'autoevaluación pendiente' : `autoevaluación ${self}`;
+    return `${camila} · ${mine}`;
   }
 }

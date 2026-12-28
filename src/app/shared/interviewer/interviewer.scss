@@ -30,50 +30,50 @@
 .hair {
   position: absolute;
   inset: 0 0 auto;
-  height: 28px;
+  height: 38%;
   background: #2a211c;
   border-radius: 24px 24px 40% 40%;
 }
 
 .face {
   position: absolute;
-  inset: 18px 14px 12px;
+  inset: 28% 18% 16%;
 }
 
 .eye {
   position: absolute;
-  top: 14px;
-  width: 8px;
-  height: 8px;
+  top: 28%;
+  width: 16%;
+  height: 16%;
   border-radius: 50%;
   background: #1c1915;
   animation: blink 5.2s infinite;
 }
 
 .eye.left {
-  left: 8px;
+  left: 16%;
 }
 
 .eye.right {
-  right: 8px;
+  right: 16%;
 }
 
 .smile {
   position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 8px;
-  height: 8px;
+  left: 26%;
+  right: 26%;
+  bottom: 16%;
+  height: 18%;
   border-bottom: 2px solid #1c1915;
   border-radius: 0 0 12px 12px;
 }
 
 .live {
   position: absolute;
-  right: 6px;
-  bottom: 6px;
-  width: 12px;
-  height: 12px;
+  right: 8%;
+  bottom: 8%;
+  width: 16%;
+  height: 16%;
   border-radius: 50%;
   background: #3dbe7a;
   box-shadow: 0 0 0 0 rgba(61, 190, 122, 0.7);
@@ -143,6 +143,26 @@ small,
 
 .dots span:nth-child(3) {
   animation-delay: 0.3s;
+}
+
+.room.quiet {
+  padding: 12px 14px;
+}
+
+.room.quiet .bubble {
+  min-height: 0;
+}
+
+.room.quiet .avatar,
+.room.quiet .eye,
+.room.quiet .live {
+  animation: none;
+}
+
+.room.quiet .avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
 }
 
 .room[data-mood='listening'] .avatar {

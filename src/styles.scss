@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-theme='claro'] {
   --bg: #f3efe6;
   --bg-elevated: #fffaf2;
   --ink: #1c1915;
@@ -12,9 +13,81 @@
   --forest-soft: #d7ebe3;
   --danger: #a33b32;
   --shadow: 0 18px 40px rgba(40, 32, 22, 0.08);
+  --control-bg: #ffffff;
+  --code-bg: #f6f0e6;
+  --track: #efe6d8;
+  --on-ink: #ffffff;
+  --glow: rgba(196, 92, 38, 0.08);
   --radius: 22px;
   --font: 'Outfit', 'Segoe UI', sans-serif;
   --display: 'Fraunces', Georgia, serif;
+  color-scheme: light;
+}
+
+[data-theme='oscuro'] {
+  --bg: #121614;
+  --bg-elevated: #1b211e;
+  --ink: #f3eee6;
+  --muted: #b3aa9d;
+  --line: #2d3631;
+  --sidebar: #0d1110;
+  --sidebar-ink: #f4efe4;
+  --accent: #e08a55;
+  --accent-soft: #3a2a22;
+  --forest: #7dbea8;
+  --forest-soft: #1d332c;
+  --danger: #e07a72;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  --control-bg: #151b18;
+  --code-bg: #151b18;
+  --track: #2a332e;
+  --on-ink: #121614;
+  --glow: rgba(224, 138, 85, 0.12);
+  color-scheme: dark;
+}
+
+[data-theme='selva'] {
+  --bg: #e7f0e4;
+  --bg-elevated: #f4faf1;
+  --ink: #1a2a1c;
+  --muted: #5d705f;
+  --line: #cddcc8;
+  --sidebar: #173024;
+  --sidebar-ink: #eef6ea;
+  --accent: #c46b2c;
+  --accent-soft: #f0dcc8;
+  --forest: #2d6a4f;
+  --forest-soft: #d5eadc;
+  --danger: #a33b32;
+  --shadow: 0 18px 40px rgba(23, 48, 36, 0.1);
+  --control-bg: #fbfff8;
+  --code-bg: #e4efe0;
+  --track: #d5e4d0;
+  --on-ink: #ffffff;
+  --glow: rgba(45, 106, 79, 0.12);
+  color-scheme: light;
+}
+
+[data-theme='mar'] {
+  --bg: #e6eef3;
+  --bg-elevated: #f5fafc;
+  --ink: #163044;
+  --muted: #5b7384;
+  --line: #c9d8e2;
+  --sidebar: #123044;
+  --sidebar-ink: #eef6fb;
+  --accent: #c46b3a;
+  --accent-soft: #f0ddd2;
+  --forest: #1f6f8b;
+  --forest-soft: #d5e8f0;
+  --danger: #a33b32;
+  --shadow: 0 18px 40px rgba(18, 48, 68, 0.1);
+  --control-bg: #ffffff;
+  --code-bg: #e4eef4;
+  --track: #d3e2eb;
+  --on-ink: #ffffff;
+  --glow: rgba(31, 111, 139, 0.12);
+  color-scheme: light;
 }
 
 *,
@@ -28,10 +101,11 @@ body {
   margin: 0;
   min-height: 100%;
   background:
-    radial-gradient(circle at top right, rgba(196, 92, 38, 0.08), transparent 28%),
+    radial-gradient(circle at top right, var(--glow), transparent 28%),
     var(--bg);
   color: var(--ink);
   font-family: var(--font);
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 button,
@@ -77,12 +151,15 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html,
+  body,
   main {
     animation: none;
+    transition: none;
   }
 }
 
 :focus-visible {
-  outline: 3px solid rgba(196, 92, 38, 0.45);
+  outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
   outline-offset: 2px;
 }
