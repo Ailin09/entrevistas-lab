@@ -1,0 +1,64 @@
+@if (session(); as current) {
+  @if (currentQuestion(); as question) {
+    <section class="card meta">
+      <div>
+        <small>
+          {{ current.mode === 'entrevista' ? 'Modo entrevista' : 'Práctica guiada' }} ·
+          Pregunta {{ current.currentIndex + 1 }} de {{ current.questionIds.length }}
+        </small>
+        <p>{{ categoryLabel(question.category) }} · {{ levelLabel(question.level) }}</p>
+      </div>
+      @if (current.timerEnabled) {
+        <strong [class.danger]="remaining() <= 15">{{ formatDuration(remaining()) }}</strong>
+      }
+    </section>
+
+    <section class="card prompt">
+      <h2>{{ question.prompt }}</h2>
+      @if (current.mode === 'entrevista') {
+        <p class="hintless">Sin pistas. Respondé con lo que sepas y seguí.</p>
+      }
+    </section>
+
+    <section class="card">
+      <label>
+        Tu respuesta
+        <textarea
+          rows="10"
+          [value]="currentAnswer()"
+          (input)="onDraft($any($event.target).value)"
+          placeholder="Hablá o escribí como en la entrevista real."
+        ></textarea>
+      </label>
+      @if (current.mode === 'practica') {
+        <button type="button" (click)="revealPracticeGuide()">Ver guía de esta pregunta</button>
+      }
+    </section>
+
+    @if (showGuide() && current.mode === 'practica') {
+      <section class="card guide">
+        <h3>Conceptos para una buena respuesta</h3>
+        @for (concept of question.concepts; track concept.title) {
+          <article>
+            <h4>{{ concept.title }}</h4>
+            <p>{{ concept.explanation }}</p>
+            <pre>{{ concept.example }}</pre>
+          </article>
+        }
+      </section>
+    }
+
+    <div class="nav">
+      <button type="button" (click)="previous()" [disabled]="current.currentIndex === 0">Anterior</button>
+      <button class="primary" type="button" (click)="next()">
+        {{ isLast() ? 'Cerrar y revisar' : 'Siguiente' }}
+      </button>
+    </div>
+  }
+} @else {
+  <section class="card empty">
+    <h2>No hay una sesión activa</h2>
+    <p>Armá un simulacro para empezar.</p>
+    <a routerLink="/simulador">Ir al simulador</a>
+  </section>
+}

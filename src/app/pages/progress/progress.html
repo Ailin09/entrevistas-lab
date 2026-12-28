@@ -1,0 +1,37 @@
+<section class="stats">
+  <article class="card">
+    <strong>{{ coverage() }}%</strong>
+    <span>Cobertura del banco</span>
+  </article>
+  <article class="card">
+    <strong>{{ practiced() }}/{{ total }}</strong>
+    <span>Preguntas con respuesta</span>
+  </article>
+  <article class="card">
+    <strong>{{ completed() }}</strong>
+    <span>Sesiones cerradas</span>
+  </article>
+  <article class="card">
+    <strong>{{ average() ?? '—' }}</strong>
+    <span>Promedio de autoevaluación</span>
+  </article>
+</section>
+
+<section class="card">
+  <h2>Progreso por tema</h2>
+  @for (category of categories; track category.id) {
+    <div class="row">
+      <span>{{ category.label }}</span>
+      <div class="track">
+        <div class="fill" [style.width.%]="(practicedIn(category.id) / totalIn(category.id)) * 100"></div>
+      </div>
+      <small>{{ practicedIn(category.id) }}/{{ totalIn(category.id) }}</small>
+    </div>
+  }
+</section>
+
+<section class="card danger">
+  <h3>Empezar de cero</h3>
+  <p>Borra el historial local de este navegador.</p>
+  <button type="button" (click)="reset()">Borrar progreso</button>
+</section>

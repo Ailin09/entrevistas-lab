@@ -1,0 +1,149 @@
+.shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--sidebar);
+  color: var(--sidebar-ink);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  text-decoration: none;
+  align-items: center;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #d36b3a;
+  font-weight: 700;
+}
+
+.brand small,
+.sidebar-foot,
+.eyebrow {
+  color: #c9c0b2;
+  display: block;
+}
+
+nav {
+  display: grid;
+  gap: 8px;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: #efe7da;
+}
+
+nav a.active,
+nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+.workspace {
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.name-form {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+}
+
+.name-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.name-form input,
+.name-form button,
+.menu-btn {
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.name-form button,
+.menu-btn {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+
+.menu-btn {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(280px, 86vw);
+    transform: translateX(-110%);
+    transition: transform 0.2s ease;
+    z-index: 20;
+  }
+
+  .menu-open .sidebar {
+    transform: none;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+  }
+
+  .topbar,
+  .name-form {
+    flex-wrap: wrap;
+  }
+
+  .workspace {
+    padding: 18px;
+  }
+}

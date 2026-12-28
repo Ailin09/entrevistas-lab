@@ -1,0 +1,73 @@
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+input,
+select {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: white;
+  color: var(--ink);
+}
+
+.count,
+small {
+  color: var(--muted);
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  text-decoration: none;
+}
+
+.badge {
+  align-self: start;
+  justify-self: start;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: var(--accent-soft);
+  white-space: nowrap;
+}
+
+.badge.done {
+  background: var(--forest-soft);
+}
+
+.empty {
+  padding: 20px;
+}
+
+@media (max-width: 900px) {
+  .toolbar,
+  .item {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}

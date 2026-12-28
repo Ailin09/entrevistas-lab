@@ -1,0 +1,72 @@
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.meta,
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+small,
+.hintless,
+.meta p {
+  color: var(--muted);
+}
+
+.prompt h2 {
+  white-space: pre-wrap;
+}
+
+.danger {
+  color: var(--danger);
+}
+
+label {
+  display: grid;
+  gap: 8px;
+}
+
+textarea,
+button {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+
+textarea {
+  width: 100%;
+  padding: 12px;
+}
+
+button {
+  padding: 10px 14px;
+}
+
+.primary {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+
+.guide article {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+pre {
+  white-space: pre-wrap;
+  background: #f6f0e6;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.empty a {
+  color: var(--accent);
+}

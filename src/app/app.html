@@ -1,0 +1,51 @@
+<div class="shell" [class.menu-open]="menuOpen()">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      <span class="brand-mark">EL</span>
+      <span>
+        <strong>EntrevistaLab</strong>
+        <small>Tu próxima entrevista empieza acá</small>
+      </span>
+    </a>
+
+    <nav>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Inicio</a>
+      <a routerLink="/banco" routerLinkActive="active" (click)="closeMenu()">Banco</a>
+      <a routerLink="/simulador" routerLinkActive="active" (click)="closeMenu()">Simulador</a>
+      <a routerLink="/historial" routerLinkActive="active" (click)="closeMenu()">Historial</a>
+      <a routerLink="/progreso" routerLinkActive="active" (click)="closeMenu()">Progreso</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <p>{{ practicedCount() }} {{ practicedCount() === 1 ? 'pregunta practicada' : 'preguntas practicadas' }}</p>
+      <p>{{ completedCount() }} {{ completedCount() === 1 ? 'sesión cerrada' : 'sesiones cerradas' }}</p>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <button class="menu-btn" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()">
+        Menú
+      </button>
+      <div>
+        <p class="eyebrow">Práctica en español</p>
+        <h1>Hola, {{ displayName() }}</h1>
+      </div>
+      <form class="name-form" (submit)="$event.preventDefault(); saveName()">
+        <label>
+          Tu nombre
+          <input
+            [value]="nameDraft()"
+            (input)="nameDraft.set($any($event.target).value)"
+            placeholder="¿Cómo te llamás?"
+          />
+        </label>
+        <button type="submit">Guardar</button>
+      </form>
+    </header>
+
+    <main>
+      <router-outlet />
+    </main>
+  </div>
+</div>

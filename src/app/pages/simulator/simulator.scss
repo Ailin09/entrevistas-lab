@@ -1,0 +1,64 @@
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.intro p,
+small {
+  color: var(--muted);
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 18px;
+}
+
+legend {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.chips,
+.row,
+label {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chips button,
+.primary,
+input[type='number'] {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: white;
+}
+
+.chips button.on,
+.primary {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+
+.row {
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.row label {
+  display: grid;
+}
+
+.check {
+  align-items: center;
+}
+
+.error {
+  color: var(--danger);
+}

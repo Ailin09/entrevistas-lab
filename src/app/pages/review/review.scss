@@ -1,0 +1,42 @@
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+small,
+.summary p {
+  color: var(--muted);
+}
+
+.yours {
+  white-space: pre-wrap;
+}
+
+pre {
+  white-space: pre-wrap;
+  background: #f6f0e6;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.score {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: white;
+}
+
+button.active {
+  background: var(--ink);
+  color: white;
+}

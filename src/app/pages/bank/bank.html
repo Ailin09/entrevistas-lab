@@ -1,0 +1,58 @@
+<section class="toolbar card">
+  <label>
+    Buscar
+    <input
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+      placeholder="Closures, conflicto, signals..."
+    />
+  </label>
+  <label>
+    Tema
+    <select [value]="category()" (change)="category.set($any($event.target).value)">
+      <option value="all">Todos</option>
+      @for (item of categories; track item.id) {
+        <option [value]="item.id">{{ item.label }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    Nivel
+    <select [value]="level()" (change)="level.set($any($event.target).value)">
+      <option value="all">Todos</option>
+      @for (item of levels; track item.id) {
+        <option [value]="item.id">{{ item.label }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    Tipo
+    <select [value]="kind()" (change)="kind.set($any($event.target).value)">
+      <option value="all">Todos</option>
+      @for (item of kinds; track item.id) {
+        <option [value]="item.id">{{ item.label }}</option>
+      }
+    </select>
+  </label>
+</section>
+
+<p class="count">{{ results().length }} preguntas</p>
+
+<div class="list">
+  @for (question of results(); track question.id) {
+    <a class="card item" [routerLink]="['/banco', question.id]">
+      <div>
+        <small>
+          {{ categoryLabel(question.category) }} · {{ levelLabel(question.level) }} ·
+          {{ kindLabel(question.kind) }}
+        </small>
+        <p>{{ question.prompt }}</p>
+      </div>
+      <span class="badge" [class.done]="hasAnswer(question.id)">
+        {{ hasAnswer(question.id) ? 'Practicada' : 'Nueva' }}
+      </span>
+    </a>
+  } @empty {
+    <p class="card empty">No hay preguntas con esos filtros.</p>
+  }
+</div>

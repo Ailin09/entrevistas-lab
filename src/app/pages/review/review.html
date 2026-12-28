@@ -1,0 +1,40 @@
+@if (session(); as current) {
+  <section class="card summary">
+    <h2>Revisión de la sesión</h2>
+    <p>
+      {{ current.answers.length }} preguntas ·
+      {{ current.mode === 'entrevista' ? 'Modo entrevista' : 'Práctica guiada' }} ·
+      Autoevaluación: {{ score() ?? 'sin puntuar' }}
+    </p>
+    <a routerLink="/historial">Ver historial</a>
+  </section>
+
+  @for (answer of current.answers; track answer.questionId) {
+    @if (question(answer.questionId); as item) {
+      <article class="card">
+        <small>{{ categoryLabel(item.category) }} · {{ levelLabel(item.level) }}</small>
+        <h3>{{ item.prompt }}</h3>
+        <p class="yours"><strong>Tu respuesta:</strong> {{ answer.text || 'Sin respuesta' }}</p>
+        <h4>Qué debería incluir</h4>
+        @for (concept of item.concepts; track concept.title) {
+          <section>
+            <strong>{{ concept.title }}</strong>
+            <p>{{ concept.explanation }}</p>
+            <pre>{{ concept.example }}</pre>
+          </section>
+        }
+        <p><strong>Ejemplo:</strong> {{ item.sampleAnswer }}</p>
+        <div class="score">
+          <span>Autoevaluación</span>
+          @for (score of [1, 2, 3, 4, 5]; track score) {
+            <button type="button" [class.active]="answer.selfScore === score" (click)="rate(item.id, score)">
+              {{ score }}
+            </button>
+          }
+        </div>
+      </article>
+    }
+  }
+} @else {
+  <p class="card">No encontramos esa sesión. <a routerLink="/historial">Ir al historial</a></p>
+}
