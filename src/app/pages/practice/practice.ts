@@ -37,7 +37,7 @@ export class PracticePage implements OnDestroy {
   protected readonly cue = signal<InterviewerCue>({
     mood: 'waiting',
     status: 'En silencio',
-    message: 'Tomate tu tiempo. Cuando termines, evalúo tu respuesta.',
+    message: 'Tomate tu tiempo. Cuando termines, te dejo mi devolución.',
   });
 
   protected readonly categoryLabel = categoryLabel;
@@ -66,7 +66,7 @@ export class PracticePage implements OnDestroy {
         this.selfScore.set(saved?.selfScore ?? null);
         this.evaluation.set(saved?.evaluation ?? null);
         this.remaining.set(question.recommendedSeconds);
-        this.quiet.set(!saved?.evaluation);
+        this.quiet.set(true);
         this.cue.set(
           saved?.evaluation
             ? {
@@ -77,7 +77,7 @@ export class PracticePage implements OnDestroy {
             : {
                 mood: 'waiting',
                 status: 'En silencio',
-                message: 'Tomate tu tiempo. Cuando termines, evalúo tu respuesta.',
+                message: 'Tomate tu tiempo. Cuando termines, te dejo mi devolución.',
               },
         );
       });
@@ -133,7 +133,7 @@ export class PracticePage implements OnDestroy {
     const saved = this.store.getSavedAnswer(question.id);
     this.revealed.set(true);
     this.evaluation.set(saved?.evaluation ?? null);
-    this.quiet.set(false);
+    this.quiet.set(true);
     if (saved?.evaluation) {
       this.cue.set({
         mood: 'speaking',

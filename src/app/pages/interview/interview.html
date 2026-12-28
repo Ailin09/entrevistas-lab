@@ -28,27 +28,27 @@
           <section class="card prompt appear">
             <h2>{{ question.prompt }}</h2>
             @if (current.mode === 'entrevista') {
-              <p class="hintless">Camila no va a darte pistas. Respondé con lo que sepas y seguí.</p>
+              <p class="hintless">Nora no va a darte pistas. Respondé con lo que sepas y seguí.</p>
             }
           </section>
 
           <section class="card appear delay">
-            <label>
-              Tu respuesta
+            <div class="answer-field">
+              <span>Tu respuesta</span>
               <app-answer-box
                 [value]="currentAnswer()"
                 [disabled]="transitioning()"
                 placeholder="Hablá o escribí como en la entrevista real."
                 (valueChange)="onDraft($event)"
               />
-            </label>
+            </div>
             @if (current.mode === 'practica') {
               <button type="button" (click)="revealPracticeGuide()">Ver guía de esta pregunta</button>
             }
           </section>
         } @else {
           <section class="card waiting appear">
-            <p>{{ transitioning() ? 'Camila está pasando a la siguiente pregunta…' : 'Camila está por hacerte la pregunta…' }}</p>
+            <p>{{ transitioning() ? 'Nora está pasando a la siguiente pregunta…' : 'Nora está por hacerte la pregunta…' }}</p>
           </section>
         }
 

@@ -54,7 +54,7 @@ describe('PracticeStore', () => {
     expect(store.completedSessions()[0]?.answers[0]?.evaluation?.score).toBe(1);
   });
 
-  it('lets Camila evaluate a saved practice answer', () => {
+  it('lets Nora evaluate a saved practice answer', () => {
     const store = TestBed.inject(PracticeStore);
     store.evaluateQuestion(
       'js-01',

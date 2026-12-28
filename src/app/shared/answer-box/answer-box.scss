@@ -7,7 +7,8 @@ textarea {
   width: 100%;
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 0;
+  border-width: 2px;
   background: var(--control-bg);
   color: var(--ink);
   resize: vertical;
@@ -22,7 +23,8 @@ textarea {
 
 .mic {
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
+  border-width: 2px;
   padding: 8px 12px;
   background: var(--control-bg);
   color: var(--ink);

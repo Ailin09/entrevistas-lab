@@ -1,7 +1,8 @@
 .card {
   background: var(--bg-elevated);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--line);
   padding: 20px;
   margin-bottom: 16px;
 }
@@ -34,7 +35,8 @@ label {
 .primary,
 input[type='number'] {
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
+  border-width: 2px;
   padding: 8px 12px;
   background: var(--control-bg);
   color: var(--ink);

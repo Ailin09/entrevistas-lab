@@ -24,14 +24,14 @@
       </section>
 
       <section class="card editor">
-        <label>
-          Tu respuesta
+        <div class="answer-field">
+          <span>Tu respuesta</span>
           <app-answer-box
             [value]="draft()"
             placeholder="Escribí o hablá como si estuvieras en la entrevista. El borrador se guarda solo."
             (valueChange)="onDraft($event)"
           />
-        </label>
+        </div>
         <div class="actions">
           <button class="primary" type="button" (click)="evaluate()">Evaluar mi respuesta</button>
           <span>{{ savedNote() }}</span>
@@ -40,7 +40,7 @@
 
       @if (evaluation(); as result) {
         <section class="card evaluation">
-          <h3>Evaluación de Camila · {{ result.score }}/5</h3>
+          <h3>Evaluación de Nora · {{ result.score }}/5</h3>
           <p>{{ result.summary }}</p>
           @if (result.covered.length) {
             <p><strong>Apareció:</strong> {{ result.covered.join(', ') }}</p>

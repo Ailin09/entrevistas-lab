@@ -7,8 +7,9 @@
 
 .card {
   background: var(--bg-elevated);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--line);
   padding: 20px;
   margin-bottom: 16px;
 }
@@ -40,14 +41,16 @@ small,
   animation: tick 1s ease-in-out infinite;
 }
 
-label {
+label,
+.answer-field {
   display: grid;
   gap: 8px;
 }
 
 button {
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 0;
+  border-width: 2px;
   background: var(--control-bg);
   color: var(--ink);
   padding: 10px 14px;
@@ -79,7 +82,8 @@ pre {
   white-space: pre-wrap;
   background: var(--code-bg);
   padding: 10px;
-  border-radius: 12px;
+  border-radius: 0;
+  border-width: 2px;
 }
 
 .empty a {
@@ -87,17 +91,17 @@ pre {
 }
 
 .appear {
-  animation: rise 0.4s ease both;
+  animation: cue-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .delay {
   animation-delay: 0.08s;
 }
 
-@keyframes rise {
+@keyframes cue-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateX(18px);
   }
   to {
     opacity: 1;

@@ -37,8 +37,8 @@ export class HistoryPage {
   protected score(session: PracticeSession): string {
     const auto = this.store.autoScoreOf(session);
     const self = this.store.scoreOf(session);
-    const camila = auto === null ? 'Camila sin evaluar' : `Camila ${auto}`;
+    const nora = auto === null ? 'Nora sin evaluar' : `Nora ${auto}`;
     const mine = self === null ? 'autoevaluación pendiente' : `autoevaluación ${self}`;
-    return `${camila} · ${mine}`;
+    return `${nora} · ${mine}`;
   }
 }

@@ -1,7 +1,8 @@
 .card {
   background: var(--bg-elevated);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--line);
   padding: 20px;
 }
 
@@ -31,7 +32,7 @@ small,
   border: 1px solid var(--ink);
   background: var(--ink);
   color: var(--on-ink);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 10px 14px;
   text-decoration: none;
 }
