@@ -1,29 +1,36 @@
+.intro {
+  margin-bottom: 18px;
+}
+
+.intro p,
+.panel span,
+small,
+.reset p {
+  color: var(--muted);
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 16px;
 }
 
-.card {
+.stats article,
+.panel {
   background: var(--bg-elevated);
-  border: 2px solid var(--line);
-  border-radius: 0;
-  box-shadow: 4px 4px 0 var(--line);
-  padding: 20px;
-  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
 }
 
-.card strong {
+.panel {
+  margin-bottom: 12px;
+}
+
+.stats strong {
   display: block;
-  font-family: var(--display);
-  font-size: 2rem;
-}
-
-.card span,
-small,
-.danger p {
-  color: var(--muted);
+  font-size: 1.6rem;
 }
 
 .row {
@@ -35,22 +42,22 @@ small,
 }
 
 .track {
-  height: 10px;
+  height: 8px;
   background: var(--track);
-  border-radius: 0;
+  border-radius: 999px;
   overflow: hidden;
 }
 
 .fill {
   height: 100%;
-  background: var(--forest);
+  background: var(--accent);
 }
 
 button {
   border: 0;
   background: var(--danger);
-  color: var(--on-ink);
-  border-radius: 0;
+  color: #fff;
+  border-radius: 999px;
   padding: 10px 14px;
 }
 

@@ -1,6 +1,6 @@
 import { Component, OnDestroy, computed, effect, inject, signal, untracked } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { categoryLabel, levelLabel } from '../../core/models/question.model';
+import { categoryLabel } from '../../core/models/question.model';
 import { PracticeStore } from '../../core/services/practice.store';
 import { InterviewerCue, openingCue, questionCue } from '../../core/utils/interviewer.script';
 import { formatDuration } from '../../core/utils/practice.utils';
@@ -31,7 +31,6 @@ export class InterviewPage implements OnDestroy {
   protected readonly cue = signal<InterviewerCue>(openingCue('', 'entrevista'));
   protected readonly formatDuration = formatDuration;
   protected readonly categoryLabel = categoryLabel;
-  protected readonly levelLabel = levelLabel;
 
   protected readonly currentQuestion = computed(() => {
     const session = this.session();

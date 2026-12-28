@@ -1,28 +1,33 @@
+<section class="intro">
+  <h2>Progreso</h2>
+  <p>Un resumen simple de lo que ya practicaste.</p>
+</section>
+
 <section class="stats">
-  <article class="card">
+  <article>
     <strong>{{ coverage() }}%</strong>
-    <span>Cobertura del banco</span>
+    <span>Cobertura</span>
   </article>
-  <article class="card">
+  <article>
     <strong>{{ practiced() }}/{{ total }}</strong>
-    <span>Preguntas con respuesta</span>
+    <span>Con respuesta</span>
   </article>
-  <article class="card">
+  <article>
     <strong>{{ completed() }}</strong>
     <span>Sesiones cerradas</span>
   </article>
-  <article class="card">
+  <article>
     <strong>{{ autoAverage() ?? '—' }}</strong>
     <span>Promedio de la entrevistadora</span>
   </article>
-  <article class="card">
+  <article>
     <strong>{{ average() ?? '—' }}</strong>
-    <span>Promedio de autoevaluación</span>
+    <span>Autoevaluación</span>
   </article>
 </section>
 
-<section class="card">
-  <h2>Progreso por tema</h2>
+<section class="panel">
+  <h3>Por tema</h3>
   @for (category of categories; track category.id) {
     <div class="row">
       <span>{{ category.label }}</span>
@@ -34,8 +39,8 @@
   }
 </section>
 
-<section class="card danger">
+<section class="panel reset">
   <h3>Empezar de cero</h3>
-  <p>Borra el historial local de este navegador.</p>
+  <p>Borra el historial de este navegador.</p>
   <button type="button" (click)="reset()">Borrar progreso</button>
 </section>

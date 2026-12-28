@@ -1,49 +1,39 @@
 .stage {
   display: grid;
-  grid-template-columns: minmax(240px, 300px) 1fr;
-  gap: 16px;
-  align-items: start;
-}
-
-.card {
-  background: var(--bg-elevated);
-  border: 2px solid var(--line);
-  border-radius: 0;
-  box-shadow: 4px 4px 0 var(--line);
-  padding: 20px;
-  margin-bottom: 16px;
+  gap: 18px;
 }
 
 .back,
 small,
-.timer-row span,
-.actions span {
+.actions span,
+.answer-field span {
   color: var(--muted);
 }
 
 .back {
   display: inline-block;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .prompt h2 {
   white-space: pre-wrap;
-  margin: 10px 0 16px;
+  margin: 8px 0 14px;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  line-height: 1.25;
 }
 
 .timer-row,
 .actions,
 .score {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
   flex-wrap: wrap;
 }
 
 button {
   border: 1px solid var(--line);
-  border-radius: 0;
-  border-width: 2px;
+  border-radius: 999px;
   background: var(--control-bg);
   color: var(--ink);
   padding: 10px 14px;
@@ -51,20 +41,27 @@ button {
 
 .primary,
 .score button.active {
-  background: var(--ink);
-  color: var(--on-ink);
-  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 
-label,
 .answer-field {
   display: grid;
   gap: 8px;
+  margin-bottom: 12px;
+}
+
+.evaluation,
+.guide {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
 }
 
 .evaluation {
   background: var(--forest-soft);
-  animation: stamp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .guide article {
@@ -75,52 +72,10 @@ label,
 pre {
   white-space: pre-wrap;
   background: var(--code-bg);
-  padding: 10px;
-  border-radius: 0;
-  border-width: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
 }
 
 .missing {
   display: block;
-}
-
-.card,
-.stage {
-  animation: rise 0.4s ease both;
-}
-
-@keyframes stamp {
-  from {
-    opacity: 0;
-    transform: scale(0.96) rotate(-1.2deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .stage {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card,
-  .stage,
-  .evaluation {
-    animation: none;
-  }
 }

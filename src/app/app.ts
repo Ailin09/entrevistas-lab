@@ -2,7 +2,6 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MusicId, ThemeId } from './core/models/practice.model';
 import { AmbientAudioService } from './core/services/ambient-audio.service';
-import { PracticeStore } from './core/services/practice.store';
 import { PrefsService } from './core/services/prefs.service';
 
 @Component({
@@ -12,15 +11,10 @@ import { PrefsService } from './core/services/prefs.service';
   styleUrl: './app.scss',
 })
 export class App {
-  private readonly store = inject(PracticeStore);
   private readonly prefs = inject(PrefsService);
   private readonly audio = inject(AmbientAudioService);
 
   protected readonly menuOpen = signal(false);
-  protected readonly nameDraft = signal(this.store.profile().name);
-  protected readonly displayName = computed(() => this.store.profile().name || 'colega');
-  protected readonly practicedCount = this.store.practicedCount;
-  protected readonly completedCount = computed(() => this.store.completedSessions().length);
   protected readonly theme = computed(() => this.prefs.prefs().theme);
   protected readonly music = computed(() => this.prefs.prefs().music);
   protected readonly themes: { id: ThemeId; label: string }[] = [
@@ -42,10 +36,6 @@ export class App {
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
-  }
-
-  protected saveName(): void {
-    this.store.setName(this.nameDraft());
   }
 
   protected async setTheme(theme: ThemeId): Promise<void> {

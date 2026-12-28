@@ -31,6 +31,7 @@ export class SimulatorPage {
   protected readonly timerEnabled = signal(true);
   protected readonly secondsPerQuestion = signal(120);
   protected readonly error = signal('');
+  protected readonly moreOpen = signal(false);
 
   protected toggleCategory(id: CategoryId): void {
     this.selectedCategories.update((current) => this.toggle(current, id));
@@ -42,6 +43,10 @@ export class SimulatorPage {
 
   protected toggleKind(id: QuestionKind): void {
     this.selectedKinds.update((current) => this.toggle(current, id));
+  }
+
+  protected toggleMore(): void {
+    this.moreOpen.update((open) => !open);
   }
 
   protected start(): void {

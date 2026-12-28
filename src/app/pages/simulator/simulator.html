@@ -1,26 +1,12 @@
-<section class="card intro">
-  <h2>Simulador de entrevista</h2>
-  <p>
-    Elegí temas, nivel y cantidad. El modo entrevista muestra una pregunta a la vez, sin pistas ni
-    guía, hasta que cerrás la sesión.
-  </p>
+<section class="intro">
+  <h2>Armá tu práctica</h2>
+  <p>Elegí temas y empezá. El resto queda listo si no lo cambiás.</p>
 </section>
 
-<section class="card form">
+<section class="panel">
   <fieldset>
-    <legend>Modo</legend>
-    <label>
-      <input type="radio" name="mode" [checked]="mode() === 'entrevista'" (change)="mode.set('entrevista')" />
-      Entrevista: una pregunta a la vez, sin pistas
-    </label>
-    <label>
-      <input type="radio" name="mode" [checked]="mode() === 'practica'" (change)="mode.set('practica')" />
-      Práctica guiada: podés ver la guía al terminar cada respuesta
-    </label>
-  </fieldset>
-
-  <fieldset>
-    <legend>Temas <small>Si no elegís ninguno, entran todos</small></legend>
+    <legend>Temas</legend>
+    <p class="hint">Si no elegís ninguno, entran todos.</p>
     <div class="chips">
       @for (item of categories; track item.id) {
         <button type="button" [class.on]="selectedCategories().includes(item.id)" (click)="toggleCategory(item.id)">
@@ -30,52 +16,72 @@
     </div>
   </fieldset>
 
-  <fieldset>
-    <legend>Nivel</legend>
-    <div class="chips">
-      @for (item of levels; track item.id) {
-        <button type="button" [class.on]="selectedLevels().includes(item.id)" (click)="toggleLevel(item.id)">
-          {{ item.label }}
-        </button>
-      }
-    </div>
-  </fieldset>
+  <button class="more" type="button" (click)="toggleMore()" [attr.aria-expanded]="moreOpen()">
+    {{ moreOpen() ? 'Ocultar opciones' : 'Más opciones' }}
+  </button>
 
-  <fieldset>
-    <legend>Tipo de pregunta</legend>
-    <div class="chips">
-      @for (item of kinds; track item.id) {
-        <button type="button" [class.on]="selectedKinds().includes(item.id)" (click)="toggleKind(item.id)">
-          {{ item.label }}
-        </button>
-      }
-    </div>
-  </fieldset>
+  @if (moreOpen()) {
+    <div class="advanced">
+      <fieldset>
+        <legend>Modo</legend>
+        <label>
+          <input type="radio" name="mode" [checked]="mode() === 'entrevista'" (change)="mode.set('entrevista')" />
+          Entrevista: una pregunta a la vez
+        </label>
+        <label>
+          <input type="radio" name="mode" [checked]="mode() === 'practica'" (change)="mode.set('practica')" />
+          Práctica guiada
+        </label>
+      </fieldset>
 
-  <div class="row">
-    <label>
-      Cantidad
-      <input type="number" min="1" max="12" [value]="count()" (input)="count.set(+$any($event.target).value)" />
-    </label>
-    <label>
-      Segundos por pregunta
-      <input
-        type="number"
-        min="30"
-        max="300"
-        [value]="secondsPerQuestion()"
-        (input)="secondsPerQuestion.set(+$any($event.target).value)"
-      />
-    </label>
-    <label class="check">
-      <input type="checkbox" [checked]="timerEnabled()" (change)="timerEnabled.set($any($event.target).checked)" />
-      Usar temporizador
-    </label>
-  </div>
+      <fieldset>
+        <legend>Nivel</legend>
+        <div class="chips">
+          @for (item of levels; track item.id) {
+            <button type="button" [class.on]="selectedLevels().includes(item.id)" (click)="toggleLevel(item.id)">
+              {{ item.label }}
+            </button>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tipo de pregunta</legend>
+        <div class="chips">
+          @for (item of kinds; track item.id) {
+            <button type="button" [class.on]="selectedKinds().includes(item.id)" (click)="toggleKind(item.id)">
+              {{ item.label }}
+            </button>
+          }
+        </div>
+      </fieldset>
+
+      <div class="row">
+        <label>
+          Cantidad
+          <input type="number" min="1" max="12" [value]="count()" (input)="count.set(+$any($event.target).value)" />
+        </label>
+        <label>
+          Segundos por pregunta
+          <input
+            type="number"
+            min="30"
+            max="300"
+            [value]="secondsPerQuestion()"
+            (input)="secondsPerQuestion.set(+$any($event.target).value)"
+          />
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="timerEnabled()" (change)="timerEnabled.set($any($event.target).checked)" />
+          Usar temporizador
+        </label>
+      </div>
+    </div>
+  }
 
   @if (error()) {
     <p class="error">{{ error() }}</p>
   }
 
-  <button class="primary" type="button" (click)="start()">Empezar sesión</button>
+  <button class="primary" type="button" (click)="start()">Empezar</button>
 </section>

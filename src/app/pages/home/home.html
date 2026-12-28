@@ -1,87 +1,34 @@
-<section class="hero card">
-  <div>
-    <p class="kicker">Toma 01</p>
-    <h2>Ensayá la entrevista como si ya estuvieras adentro.</h2>
-    <p>
-      Banco técnico y humano, simulador con preguntas al azar y una devolución de la entrevistadora
-      después de cada respuesta.
-    </p>
-  </div>
+<section class="hero">
+  <p class="kicker">Hola, {{ displayName() }}</p>
+  <h2>Practicá una entrevista con calma.</h2>
+  <p>Elegí un tema o armá una sesión corta. Después ves qué conviene mejorar.</p>
   <div class="hero-actions">
-    <a class="btn primary" routerLink="/simulador">Armar simulacro</a>
-    <a class="btn" routerLink="/banco">Ver banco</a>
+    <a class="btn primary" routerLink="/simulador">Empezar a practicar</a>
+    <a class="btn" routerLink="/banco">Ver preguntas</a>
   </div>
+  <form class="name-form" (submit)="$event.preventDefault(); saveName()">
+    <label>
+      Tu nombre
+      <input
+        [value]="nameDraft()"
+        (input)="nameDraft.set($any($event.target).value)"
+        placeholder="¿Cómo te llamás?"
+      />
+    </label>
+    <button type="submit">Guardar</button>
+  </form>
 </section>
 
-<section class="stats">
-  <article class="card stat">
-    <strong>{{ practiced() }}</strong>
-    <span>Preguntas practicadas</span>
-  </article>
-  <article class="card stat">
-    <strong>{{ completed() }}</strong>
-    <span>Sesiones completadas</span>
-  </article>
-  <article class="card stat">
-    <strong>{{ inProgress() }}</strong>
-    <span>Sesiones en curso</span>
-  </article>
-  <article class="card stat">
-    <strong>{{ average() ?? '—' }}</strong>
-    <span>Autoevaluación promedio</span>
-  </article>
-</section>
-
-<section class="grid">
-  <div>
-    <div class="section-head">
-      <h3>Sets para empezar</h3>
-      <a routerLink="/banco">Ver todos</a>
-    </div>
-    <div class="sets">
-      @for (category of categories; track category.id) {
-        <article class="card set">
-          <span class="dot" [style.background]="category.accent"></span>
-          <div>
-            <h4>{{ category.label }}</h4>
-            <p>{{ category.blurb }}</p>
-            <small>{{ countFor(category.id) }} preguntas</small>
-          </div>
-          <a class="btn" [routerLink]="['/banco']" [queryParams]="{ categoria: category.id }">Abrir</a>
-        </article>
-      }
-    </div>
-  </div>
-
-  <aside class="card chart-card">
-    <div class="section-head">
-      <h3>Esta semana</h3>
-      <span>Sesiones cerradas</span>
-    </div>
-    @if (weekTotal() === 0) {
-      <p class="empty-week">Todavía no cerraste sesiones esta semana.</p>
-    }
-    <div class="bars">
-      @for (day of weekly(); track day.label) {
-        <div class="bar">
-          <div class="fill" [style.height.%]="(day.value / maxWeekly()) * 100"></div>
-          <strong>{{ day.value }}</strong>
-          <span>{{ day.label }}</span>
-        </div>
-      }
-    </div>
-  </aside>
-</section>
-
-<section>
+<section class="topics">
   <div class="section-head">
-    <h3>Preguntas destacadas</h3>
+    <h3>Temas</h3>
+    <a routerLink="/banco">Ver todas</a>
   </div>
-  <div class="featured">
-    @for (question of featured; track question.id) {
-      <a class="card featured-item" [routerLink]="['/banco', question.id]">
-        <small>{{ categoryLabel(question.category) }} · {{ levelLabel(question.level) }}</small>
-        <p>{{ question.prompt }}</p>
+  <div class="topic-list">
+    @for (category of categories; track category.id) {
+      <a class="topic" [routerLink]="['/banco']" [queryParams]="{ categoria: category.id }">
+        <span>{{ category.label }}</span>
+        <small>{{ countFor(category.id) }}</small>
       </a>
     }
   </div>

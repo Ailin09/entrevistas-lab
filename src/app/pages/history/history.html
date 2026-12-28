@@ -1,11 +1,11 @@
-<section class="card intro">
-  <h2>Historial de prácticas</h2>
-  <p>Las sesiones quedan en este navegador. Podés retomar una en curso o revisar una cerrada.</p>
+<section class="intro">
+  <h2>Historial</h2>
+  <p>Retomá una sesión en curso o revisá una cerrada.</p>
 </section>
 
 <div class="list">
   @for (session of sessions(); track session.id) {
-    <article class="card item">
+    <article class="item">
       <div>
         <small>{{ session.startedAt | date: 'dd/MM/yyyy HH:mm' }}</small>
         <h3>{{ session.mode === 'entrevista' ? 'Entrevista' : 'Práctica guiada' }}</h3>
@@ -25,6 +25,6 @@
       }
     </article>
   } @empty {
-    <p class="card empty">Todavía no hay sesiones. <a routerLink="/simulador">Armá la primera</a>.</p>
+    <p class="empty">Todavía no hay sesiones. <a routerLink="/simulador">Armá la primera</a>.</p>
   }
 </div>
