@@ -15,6 +15,7 @@ export interface SavedAnswer {
   updatedAt: string;
   selfScore: number | null;
   autoScore: number | null;
+  bestAutoScore: number | null;
   evaluation: AnswerEvaluation | null;
   revealed: boolean;
 }

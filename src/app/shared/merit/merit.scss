@@ -1,0 +1,108 @@
+.merit {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.label,
+.next,
+.rank {
+  color: var(--muted);
+}
+
+.label {
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.points {
+  font-family: var(--display);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.rank {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.compact {
+  padding: 12px;
+  gap: 6px;
+  box-shadow: none;
+}
+
+.compact .points {
+  font-size: 1.35rem;
+}
+
+.sidebar {
+  background: color-mix(in srgb, var(--sidebar-ink) 8%, transparent);
+  border-color: color-mix(in srgb, var(--sidebar-ink) 14%, transparent);
+  color: var(--sidebar-ink);
+}
+
+.sidebar .label,
+.sidebar .next,
+.sidebar .rank {
+  color: var(--sidebar-muted);
+}
+
+.sidebar .rank,
+.sidebar .points {
+  color: var(--sidebar-ink);
+}
+
+.sidebar .track {
+  background: color-mix(in srgb, var(--sidebar-ink) 16%, transparent);
+}
+
+.pulse .points {
+  animation: merit-pop 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes merit-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .pulse .points {
+    transition: none;
+    animation: none;
+  }
+}

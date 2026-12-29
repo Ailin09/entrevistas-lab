@@ -33,7 +33,10 @@
 
     @if (evaluation(); as result) {
       <section class="evaluation">
-        <h2>{{ result.score }}/5</h2>
+        <div class="eval-head">
+          <h2>{{ result.score }}/5</h2>
+          <span class="merit-chip">{{ pointsForScore(result.score) }} mérito</span>
+        </div>
         <p>{{ result.summary }}</p>
         @if (result.covered.length) {
           <p>Apareció: {{ result.covered.join(', ') }}</p>

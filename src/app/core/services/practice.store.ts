@@ -18,6 +18,7 @@ import {
   weeklyActivity,
 } from '../utils/practice.utils';
 import { evaluateAnswer } from '../utils/evaluate-answer';
+import { SESSION_BONUS, nextRank, pointsForScore, rankFor, rankProgress } from '../utils/merit';
 import { StorageService } from './storage.service';
 
 export interface SessionDraft {
@@ -34,6 +35,7 @@ export interface SessionDraft {
 export class PracticeStore {
   private readonly storage = inject(StorageService);
   private readonly state = signal<AppState>(this.storage.read());
+  private gainTimer: number | null = null;
 
   readonly profile = computed(() => this.state().profile);
   readonly answers = computed(() => this.state().answers);
@@ -60,6 +62,11 @@ export class PracticeStore {
   readonly averageSelfScore = computed(() => averageOf(Object.values(this.state().answers).map((answer) => answer.selfScore)));
 
   readonly averageAutoScore = computed(() => averageOf(Object.values(this.state().answers).map((answer) => answer.autoScore)));
+  readonly meritGain = signal<{ points: number } | null>(null);
+  readonly meritPoints = computed(() => this.pointsFrom(this.state()));
+  readonly meritRank = computed(() => rankFor(this.meritPoints()));
+  readonly meritNext = computed(() => nextRank(this.meritPoints()));
+  readonly meritProgress = computed(() => rankProgress(this.meritPoints()));
 
   setName(name: string): void {
     this.patch({ profile: { name: name.trim() } });
@@ -85,6 +92,7 @@ export class PracticeStore {
       updatedAt: new Date().toISOString(),
       selfScore: extras?.selfScore ?? previous?.selfScore ?? null,
       autoScore: extras?.autoScore ?? previous?.autoScore ?? null,
+      bestAutoScore: bestScore(previous?.bestAutoScore ?? previous?.autoScore ?? null, extras?.autoScore ?? extras?.bestAutoScore ?? null),
       evaluation: extras?.evaluation ?? previous?.evaluation ?? null,
       revealed: extras?.revealed ?? previous?.revealed ?? false,
     };
@@ -166,15 +174,23 @@ export class PracticeStore {
     if (!question) {
       return;
     }
+    const before = this.meritPoints();
     const evaluation = evaluateAnswer(question, text);
     this.saveAnswer(questionId, text, {
       autoScore: evaluation.score,
       evaluation,
       revealed: true,
     });
+    this.announceGain(before);
+  }
+
+  clearMeritGain(): void {
+    this.meritGain.set(null);
+    this.clearGainTimer();
   }
 
   finishSession(sessionId: string): PracticeSession | null {
+    const before = this.meritPoints();
     let finished: PracticeSession | null = null;
     const sessions = this.state().sessions.map((session) => {
       if (session.id !== sessionId) {
@@ -197,7 +213,13 @@ export class PracticeStore {
       return finished;
     });
     this.patch({ sessions, activeSessionId: null });
+    this.announceGain(before);
     return finished;
+  }
+
+  sessionMerit(session: PracticeSession): number {
+    const answerPoints = session.answers.reduce((sum, answer) => sum + pointsForScore(answer.autoScore), 0);
+    return answerPoints + (session.finishedAt ? SESSION_BONUS : 0);
   }
 
   sessionById(id: string): PracticeSession | undefined {
@@ -225,6 +247,32 @@ export class PracticeStore {
   resetAll(): void {
     this.storage.clear();
     this.state.set(this.storage.read());
+    this.clearMeritGain();
+  }
+
+  private pointsFrom(state: AppState): number {
+    const answerPoints = Object.values(state.answers).reduce(
+      (sum, answer) => sum + pointsForScore(answer.bestAutoScore ?? answer.autoScore),
+      0,
+    );
+    const sessionPoints = state.sessions.filter((session) => session.finishedAt).length * SESSION_BONUS;
+    return answerPoints + sessionPoints;
+  }
+
+  private announceGain(before: number): void {
+    const gained = this.meritPoints() - before;
+    if (gained > 0) {
+      this.meritGain.set({ points: gained });
+      this.clearGainTimer();
+      this.gainTimer = window.setTimeout(() => this.clearMeritGain(), 2400);
+    }
+  }
+
+  private clearGainTimer(): void {
+    if (this.gainTimer !== null) {
+      window.clearTimeout(this.gainTimer);
+      this.gainTimer = null;
+    }
   }
 
   private patch(partial: Partial<AppState>): void {
@@ -232,6 +280,16 @@ export class PracticeStore {
     this.state.set(next);
     this.storage.write(next);
   }
+}
+
+function bestScore(previous: number | null, incoming: number | null): number | null {
+  if (previous === null) {
+    return incoming;
+  }
+  if (incoming === null) {
+    return previous;
+  }
+  return Math.max(previous, incoming);
 }
 
 function averageOf(values: Array<number | null>): number | null {

@@ -60,6 +60,37 @@ button {
   font-weight: 650;
 }
 
+.evaluation {
+  animation: reveal 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.eval-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.merit-chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .guide article {
   padding-top: 14px;
   margin-top: 14px;
@@ -71,4 +102,10 @@ pre {
   background: var(--code-bg);
   padding: 12px;
   border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evaluation {
+    animation: none;
+  }
 }

@@ -1,11 +1,13 @@
 import { Component, computed, inject } from '@angular/core';
 import { CATEGORIES, categoryLabel } from '../../core/models/question.model';
 import { PracticeStore } from '../../core/services/practice.store';
+import { MeritPanel } from '../../shared/merit/merit';
 
 @Component({
   selector: 'app-progress',
   templateUrl: './progress.html',
   styleUrl: './progress.scss',
+  imports: [MeritPanel],
 })
 export class ProgressPage {
   private readonly store = inject(PracticeStore);
@@ -30,7 +32,7 @@ export class ProgressPage {
   }
 
   protected reset(): void {
-    if (confirm('Esto borra respuestas, sesiones y tu nombre en este navegador. ¿Seguimos?')) {
+    if (confirm('Esto borra respuestas, sesiones, mérito y tu nombre en este navegador. ¿Seguimos?')) {
       this.store.resetAll();
     }
   }

@@ -1,6 +1,7 @@
 <div class="shell" [class.menu-open]="menuOpen()">
   <header class="mobile-bar">
     <a class="brand" routerLink="/" (click)="closeMenu()">EntrevistaLab</a>
+    <span class="mobile-merit">{{ meritPoints() }} mérito</span>
     <button class="menu-btn" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()">
       Menú
     </button>
@@ -19,6 +20,8 @@
       <a routerLink="/historial" routerLinkActive="active" (click)="closeMenu()">Historial</a>
       <a routerLink="/progreso" routerLinkActive="active" (click)="closeMenu()">Progreso</a>
     </nav>
+
+    <app-merit [compact]="true" tone="sidebar" />
 
     <div class="sidebar-foot">
       <label>
@@ -52,4 +55,8 @@
   <main>
     <router-outlet />
   </main>
+
+  @if (meritGain(); as gain) {
+    <div class="gain" role="status">+{{ gain.points }} mérito</div>
+  }
 </div>

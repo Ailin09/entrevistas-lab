@@ -1,0 +1,13 @@
+<section class="merit" [class.compact]="compact()" [class.sidebar]="tone() === 'sidebar'" [class.pulse]="gained()">
+  <div class="top">
+    <p class="label">Mérito</p>
+    <strong class="points">{{ points() }}</strong>
+  </div>
+  <p class="rank">{{ rank().name }}</p>
+  <div class="track" aria-hidden="true">
+    <div class="fill" [style.width.%]="progress()"></div>
+  </div>
+  @if (!compact()) {
+    <p class="next">{{ remaining() }}</p>
+  }
+</section>

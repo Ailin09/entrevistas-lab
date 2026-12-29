@@ -34,6 +34,10 @@ small,
   box-shadow: var(--shadow);
 }
 
+.item:hover {
+  transform: translateY(-2px);
+}
+
 .item a,
 .item button {
   border: 1px solid var(--line);
@@ -42,6 +46,12 @@ small,
   border-radius: 999px;
   padding: 8px 12px;
   text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item:hover {
+    transform: none;
+  }
 }
 
 @media (max-width: 700px) {
