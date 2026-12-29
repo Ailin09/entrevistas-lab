@@ -34,6 +34,10 @@ export class HistoryPage {
     return session.categories.map((category) => categoryLabel(category)).join(', ');
   }
 
+  protected merit(session: PracticeSession): number {
+    return this.store.sessionMerit(session);
+  }
+
   protected score(session: PracticeSession): string {
     const auto = this.store.autoScoreOf(session);
     const self = this.store.scoreOf(session);

@@ -2,10 +2,11 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CATEGORIES } from '../../core/models/question.model';
 import { PracticeStore } from '../../core/services/practice.store';
+import { MeritPanel } from '../../shared/merit/merit';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, MeritPanel],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

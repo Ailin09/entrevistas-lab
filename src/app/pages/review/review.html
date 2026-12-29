@@ -7,6 +7,7 @@
       Evaluación de la entrevistadora: {{ autoScore() ?? 'sin evaluar' }} ·
       Autoevaluación: {{ score() ?? 'sin puntuar' }}
     </p>
+    <p class="merit-note">Esta sesión vale {{ sessionMerit() }} de mérito. El total guarda tu mejor resultado por pregunta.</p>
     <a routerLink="/historial">Ver historial</a>
   </section>
 

@@ -6,6 +6,7 @@ import { AnswerEvaluation } from '../../core/models/practice.model';
 import { categoryLabel, kindLabel, levelLabel } from '../../core/models/question.model';
 import { PracticeStore } from '../../core/services/practice.store';
 import { InterviewerCue } from '../../core/utils/interviewer.script';
+import { pointsForScore } from '../../core/utils/merit';
 import { formatDuration } from '../../core/utils/practice.utils';
 import { AnswerBox } from '../../shared/answer-box/answer-box';
 import { InterviewerPanel } from '../../shared/interviewer/interviewer';
@@ -44,6 +45,7 @@ export class PracticePage implements OnDestroy {
   protected readonly levelLabel = levelLabel;
   protected readonly kindLabel = kindLabel;
   protected readonly formatDuration = formatDuration;
+  protected readonly pointsForScore = pointsForScore;
 
   constructor() {
     effect(() => {

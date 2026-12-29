@@ -139,3 +139,53 @@ button {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+button,
+.start,
+.topic,
+.item,
+.chips button {
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+button:active,
+.start:active {
+  transform: scale(0.98);
+}
+
+main > router-outlet + * {
+  display: block;
+  animation: rise 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .start,
+  .topic,
+  .item,
+  .chips button,
+  main > router-outlet + * {
+    transition: none;
+    animation: none;
+  }
+
+  button:active,
+  .start:active {
+    transform: none;
+  }
+}

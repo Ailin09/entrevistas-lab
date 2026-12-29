@@ -12,6 +12,9 @@
           {{ topics(session) }} · {{ session.questionIds.length }}
           {{ session.questionIds.length === 1 ? 'pregunta' : 'preguntas' }}
           · {{ session.finishedAt ? 'Cerrada' : 'En curso' }}
+          @if (session.finishedAt) {
+            · {{ merit(session) }} mérito
+          }
         </p>
       </div>
       @if (session.finishedAt) {

@@ -65,5 +65,42 @@ describe('PracticeStore', () => {
     expect(saved?.revealed).toBe(true);
     expect(saved?.evaluation?.score).toBeGreaterThanOrEqual(3);
     expect(saved?.autoScore).toBe(saved?.evaluation?.score);
+    expect(store.meritPoints()).toBeGreaterThan(0);
+    expect(store.meritGain()?.points).toBe(store.meritPoints());
+  });
+
+  it('keeps the best merit when a later answer scores lower', () => {
+    const store = TestBed.inject(PracticeStore);
+    store.evaluateQuestion(
+      'js-01',
+      'var tiene alcance de función. let y const tienen alcance de bloque. const no permite reasignar el binding. let y const tienen zona muerta temporal.',
+    );
+    const best = store.meritPoints();
+
+    store.evaluateQuestion('js-01', 'no sé');
+
+    expect(store.getSavedAnswer('js-01')?.bestAutoScore).toBeGreaterThanOrEqual(3);
+    expect(store.meritPoints()).toBe(best);
+  });
+
+  it('adds a session bonus and clears merit when progress is reset', () => {
+    const store = TestBed.inject(PracticeStore);
+    const session = store.startSession({
+      mode: 'practica',
+      categories: ['css'],
+      levels: [],
+      kinds: [],
+      count: 1,
+      timerEnabled: false,
+      secondsPerQuestion: 60,
+    });
+
+    store.finishSession(session!.id);
+    expect(store.meritPoints()).toBe(42);
+    expect(store.sessionMerit(store.completedSessions()[0]!)).toBe(42);
+
+    store.resetAll();
+    expect(store.meritPoints()).toBe(0);
+    expect(store.meritGain()).toBeNull();
   });
 });

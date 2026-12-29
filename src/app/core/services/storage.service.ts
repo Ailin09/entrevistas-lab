@@ -53,6 +53,7 @@ function normalizeAnswers(answers: Record<string, SavedAnswer> | undefined): Rec
         updatedAt: answer.updatedAt ?? new Date().toISOString(),
         selfScore: answer.selfScore ?? null,
         autoScore: answer.autoScore ?? null,
+        bestAutoScore: answer.bestAutoScore ?? answer.autoScore ?? null,
         evaluation: answer.evaluation ?? null,
         revealed: Boolean(answer.revealed),
       },

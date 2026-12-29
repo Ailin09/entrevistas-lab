@@ -19,6 +19,7 @@ Aplicación para practicar entrevistas laborales de tecnología, en español. In
 - Temas claro, oscuro, selva y mar
 - Música de ambiente: lluvia, mar o bosque
 - Historial y progreso persistidos en LocalStorage
+- Mérito y rangos: cada evaluación y cada sesión cerrada suma puntos
 
 ## Stack
 
