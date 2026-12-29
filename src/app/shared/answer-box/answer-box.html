@@ -8,15 +8,18 @@
       (click)="toggleMic()"
       [attr.aria-pressed]="listening()"
     >
-      {{ listening() ? 'Detener micrófono' : 'Hablar' }}
+      {{ listening() ? 'Detener' : 'Hablar' }}
     </button>
-    <span>{{ micNote() }}</span>
+    @if (listening() || micNote() !== 'Podés escribir o hablar.') {
+      <span>{{ micNote() }}</span>
+    }
   </div>
   <textarea
-    rows="8"
+    rows="7"
     [value]="value()"
     [disabled]="disabled()"
     [placeholder]="placeholder()"
+    aria-label="Tu respuesta"
     (input)="onInput($any($event.target).value)"
   ></textarea>
 </div>

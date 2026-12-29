@@ -1,51 +1,24 @@
 .room {
   display: grid;
-  gap: 12px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg-elevated);
+  gap: 6px;
 }
 
-.presence {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.avatar {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--on-ink);
-  font-weight: 700;
-}
-
-.room:not(.quiet) .avatar {
-  box-shadow: 0 0 0 4px var(--accent-soft);
-}
-
-strong,
-.status {
-  display: block;
-}
-
-.status {
+.who,
+.room.quiet .bubble {
   color: var(--muted);
+}
+
+.who {
   font-size: 0.9rem;
 }
 
-.bubble p {
+.bubble {
   line-height: 1.5;
-  color: var(--ink);
 }
 
 .caret {
   display: inline-block;
-  width: 2px;
+  width: 1px;
   height: 1em;
   margin-left: 3px;
   background: var(--accent);
@@ -56,10 +29,6 @@ strong,
 .caret.on {
   opacity: 1;
   animation: caret 0.8s steps(1) infinite;
-}
-
-.room.quiet .bubble {
-  color: var(--muted);
 }
 
 @keyframes caret {

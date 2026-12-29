@@ -7,32 +7,30 @@ textarea {
   width: 100%;
   padding: 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--control-bg);
+  border-radius: 12px;
+  background: var(--field);
   color: var(--ink);
   resize: vertical;
-  min-height: 160px;
+  min-height: 148px;
 }
 
 .tools {
   display: flex;
   gap: 10px;
   align-items: center;
-  flex-wrap: wrap;
 }
 
 .mic {
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 8px 12px;
-  background: var(--control-bg);
+  border: 0;
+  background: transparent;
   color: var(--ink);
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .mic.on {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
+  color: var(--accent);
 }
 
 span {

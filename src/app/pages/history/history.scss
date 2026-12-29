@@ -1,17 +1,20 @@
 .intro {
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
-.intro p,
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 4px 0;
+}
+
 small,
 .item p,
 .empty {
   color: var(--muted);
-}
-
-.list {
-  display: grid;
-  gap: 8px;
 }
 
 .item {
@@ -19,18 +22,16 @@ small,
   justify-content: space-between;
   gap: 16px;
   align-items: center;
-  background: var(--bg-elevated);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px 18px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
 }
 
-.btn {
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
-  border-radius: 999px;
-  padding: 10px 14px;
+.item a,
+.item button {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
   text-decoration: none;
 }
 

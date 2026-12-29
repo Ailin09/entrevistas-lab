@@ -1,13 +1,4 @@
 <aside class="room" [class.quiet]="quiet()" [attr.data-mood]="mood()">
-  <div class="presence">
-    <div class="avatar" aria-hidden="true">E</div>
-    <div>
-      <strong>{{ name }}</strong>
-      <p class="status">{{ status() }}</p>
-    </div>
-  </div>
-
-  <div class="bubble" aria-live="polite">
-    <p>{{ visibleText() }}<span class="caret" [class.on]="typing()"></span></p>
-  </div>
+  <p class="who">{{ name }} · {{ status() }}</p>
+  <p class="bubble" aria-live="polite">{{ visibleText() }}<span class="caret" [class.on]="typing()"></span></p>
 </aside>

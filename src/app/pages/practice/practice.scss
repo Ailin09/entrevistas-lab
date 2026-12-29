@@ -1,24 +1,26 @@
 .stage {
   display: grid;
-  gap: 18px;
+  gap: 22px;
 }
 
 .back,
 small,
 .actions span,
-.answer-field span {
+.timer-row span,
+.missing {
   color: var(--muted);
 }
 
 .back {
   display: inline-block;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
+  text-decoration: none;
 }
 
-.prompt h2 {
+.prompt h1 {
   white-space: pre-wrap;
   margin: 8px 0 14px;
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-size: clamp(1.5rem, 3vw, 2rem);
   line-height: 1.25;
 }
 
@@ -26,56 +28,37 @@ small,
 .actions,
 .score {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
   flex-wrap: wrap;
 }
 
 button {
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--control-bg);
+  border: 0;
+  background: transparent;
   color: var(--ink);
-  padding: 10px 14px;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .primary,
 .score button.active {
-  background: var(--accent);
   color: var(--on-accent);
-  border-color: var(--accent);
-}
-
-.answer-field {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.evaluation,
-.guide {
-  background: var(--bg-elevated);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 18px;
-}
-
-.evaluation {
-  background: var(--forest-soft);
+  background: var(--accent);
+  border-radius: 999px;
+  padding: 10px 16px;
+  text-decoration: none;
 }
 
 .guide article {
-  padding: 12px 0;
+  padding-top: 14px;
+  margin-top: 14px;
   border-top: 1px solid var(--line);
 }
 
 pre {
   white-space: pre-wrap;
   background: var(--code-bg);
-  padding: 10px 12px;
-  border-radius: 12px;
-}
-
-.missing {
-  display: block;
+  padding: 10px 0;
 }

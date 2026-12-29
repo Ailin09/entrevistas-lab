@@ -1,60 +1,61 @@
 <section class="intro">
-  <h2>Preguntas</h2>
-  <p>Buscá un tema y abrí una pregunta para practicarla sola.</p>
+  <h1>Preguntas</h1>
 </section>
 
 <section class="toolbar">
-  <label>
-    Buscar
-    <input
-      [value]="query()"
-      (input)="query.set($any($event.target).value)"
-      placeholder="Closures, conflicto, signals..."
-    />
-  </label>
-  <label>
-    Tema
-    <select (change)="category.set($any($event.target).value)">
-      <option value="all" [selected]="category() === 'all'">Todos</option>
-      @for (item of categories; track item.id) {
-        <option [value]="item.id" [selected]="category() === item.id">{{ item.label }}</option>
-      }
-    </select>
-  </label>
-  <label>
-    Nivel
-    <select (change)="level.set($any($event.target).value)">
-      <option value="all" [selected]="level() === 'all'">Todos</option>
-      @for (item of levels; track item.id) {
-        <option [value]="item.id" [selected]="level() === item.id">{{ item.label }}</option>
-      }
-    </select>
-  </label>
-  <label>
-    Tipo
-    <select (change)="kind.set($any($event.target).value)">
-      <option value="all" [selected]="kind() === 'all'">Todos</option>
-      @for (item of kinds; track item.id) {
-        <option [value]="item.id" [selected]="kind() === item.id">{{ item.label }}</option>
-      }
-    </select>
-  </label>
+  <input
+    [value]="query()"
+    (input)="query.set($any($event.target).value)"
+    placeholder="Buscar"
+    aria-label="Buscar"
+  />
+  <button class="text-btn" type="button" (click)="toggleFilters()" [attr.aria-expanded]="filtersOpen()">
+    {{ filtersOpen() ? 'Ocultar filtros' : 'Filtros' }}
+  </button>
 </section>
 
-<p class="count">{{ results().length }} {{ results().length === 1 ? 'pregunta' : 'preguntas' }}</p>
+@if (filtersOpen()) {
+  <section class="filters">
+    <label>
+      Tema
+      <select (change)="category.set($any($event.target).value)">
+        <option value="all" [selected]="category() === 'all'">Todos</option>
+        @for (item of categories; track item.id) {
+          <option [value]="item.id" [selected]="category() === item.id">{{ item.label }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Nivel
+      <select (change)="level.set($any($event.target).value)">
+        <option value="all" [selected]="level() === 'all'">Todos</option>
+        @for (item of levels; track item.id) {
+          <option [value]="item.id" [selected]="level() === item.id">{{ item.label }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Tipo
+      <select (change)="kind.set($any($event.target).value)">
+        <option value="all" [selected]="kind() === 'all'">Todos</option>
+        @for (item of kinds; track item.id) {
+          <option [value]="item.id" [selected]="kind() === item.id">{{ item.label }}</option>
+        }
+      </select>
+    </label>
+  </section>
+}
 
 <div class="list">
   @for (question of results(); track question.id) {
     <a class="item" [routerLink]="['/banco', question.id]">
-      <div>
-        <small>
-          {{ categoryLabel(question.category) }} · {{ levelLabel(question.level) }}
-        </small>
-        <p>{{ question.prompt }}</p>
-      </div>
-      <span class="badge" [class.done]="hasAnswer(question.id)">
-        {{ hasAnswer(question.id) ? 'Practicada' : 'Nueva' }}
-      </span>
+      <small>
+        {{ categoryLabel(question.category) }} · {{ levelLabel(question.level) }}
+        @if (hasAnswer(question.id)) {
+          · Practicada
+        }
+      </small>
+      <p>{{ question.prompt }}</p>
     </a>
   } @empty {
     <p class="empty">No hay preguntas con esos filtros.</p>

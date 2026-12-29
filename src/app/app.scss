@@ -5,115 +5,103 @@
 .masthead {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 18px 28px;
-  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  gap: 28px;
+  width: min(720px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 28px 0 8px;
 }
 
 .brand {
-  display: flex;
-  gap: 10px;
   text-decoration: none;
-  align-items: center;
-}
-
-.brand-mark {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 10px 0 0 var(--ink);
-}
-
-.brand strong {
-  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
 }
 
 nav {
   display: flex;
-  gap: 6px;
+  gap: 18px;
   margin-left: auto;
 }
 
-nav a {
+nav a,
+.text-btn,
+.menu-btn {
   text-decoration: none;
-  padding: 8px 12px;
-  border-radius: 999px;
+  border: 0;
+  background: transparent;
   color: var(--muted);
+  padding: 0;
 }
 
 nav a.active,
-nav a:hover {
-  background: var(--accent-soft);
+nav a:hover,
+.text-btn:hover {
   color: var(--ink);
-}
-
-.ambiance {
-  display: flex;
-  gap: 8px;
-}
-
-.ambiance label {
-  display: grid;
-  gap: 2px;
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-
-.ambiance select,
-.menu-btn {
-  border: 1px solid var(--line);
-  background: var(--control-bg);
-  color: var(--ink);
-  border-radius: 12px;
-  padding: 8px 10px;
 }
 
 .menu-btn {
   display: none;
   margin-left: auto;
-  background: var(--ink);
-  color: var(--on-ink);
-  border-color: var(--ink);
 }
 
-.workspace {
-  width: min(980px, calc(100% - 32px));
+.settings {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  width: min(720px, calc(100% - 40px));
+  margin: 12px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.settings label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.settings input,
+.settings select {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 6px 0;
+  min-width: 140px;
+}
+
+main {
+  width: min(720px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 28px 0 48px;
+  padding: 36px 0 64px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 760px) {
   .masthead {
     flex-wrap: wrap;
-    padding: 14px 16px;
+    gap: 16px;
+    padding-top: 20px;
   }
 
   .menu-btn {
     display: inline-flex;
   }
 
-  nav,
-  .ambiance {
-    width: 100%;
-  }
-
   nav {
     display: none;
+    width: 100%;
     margin-left: 0;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .menu-open nav {
     display: flex;
-    flex-wrap: wrap;
   }
 
-  .workspace {
-    width: min(980px, calc(100% - 24px));
-    padding-top: 20px;
+  .text-btn {
+    margin-left: auto;
   }
 }

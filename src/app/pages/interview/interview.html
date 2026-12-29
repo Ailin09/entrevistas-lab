@@ -10,47 +10,38 @@
 
       <section class="meta">
         <small>
-          Pregunta {{ current.currentIndex + 1 }} de {{ current.questionIds.length }}
+          {{ current.currentIndex + 1 }} / {{ current.questionIds.length }}
           · {{ categoryLabel(question.category) }}
         </small>
         @if (current.timerEnabled) {
-          <strong [class.danger]="remaining() <= 15" [class.tick]="remaining() <= 15">
-            {{ formatDuration(remaining()) }}
-          </strong>
+          <strong [class.danger]="remaining() <= 15">{{ formatDuration(remaining()) }}</strong>
         }
       </section>
 
       @if (questionReady()) {
-        <section class="prompt appear">
-          <h2>{{ question.prompt }}</h2>
+        <section class="prompt">
+          <h1>{{ question.prompt }}</h1>
         </section>
 
-        <section class="appear delay">
-          <div class="answer-field">
-            <span>Tu respuesta</span>
-            <app-answer-box
-              [value]="currentAnswer()"
-              [disabled]="transitioning()"
-              placeholder="Hablá o escribí como en la entrevista real."
-              (valueChange)="onDraft($event)"
-            />
-          </div>
-          @if (current.mode === 'practica') {
-            <button class="guide-btn" type="button" (click)="revealPracticeGuide()">Ver guía</button>
-          }
-        </section>
+        <app-answer-box
+          [value]="currentAnswer()"
+          [disabled]="transitioning()"
+          placeholder="Escribí o hablá tu respuesta."
+          (valueChange)="onDraft($event)"
+        />
+        @if (current.mode === 'practica') {
+          <button class="guide-btn" type="button" (click)="revealPracticeGuide()">Ver guía</button>
+        }
       } @else {
-        <section class="waiting appear">
-          <p>{{ transitioning() ? 'Pasando a la siguiente pregunta…' : 'La entrevistadora está por preguntar…' }}</p>
-        </section>
+        <p class="waiting">{{ transitioning() ? 'Siguiente pregunta…' : 'Un momento…' }}</p>
       }
 
       @if (showGuide() && current.mode === 'practica') {
-        <section class="guide appear">
-          <h3>Conceptos para una buena respuesta</h3>
+        <section class="guide">
+          <h2>Para una buena respuesta</h2>
           @for (concept of question.concepts; track concept.title) {
             <article>
-              <h4>{{ concept.title }}</h4>
+              <h3>{{ concept.title }}</h3>
               <p>{{ concept.explanation }}</p>
               <pre>{{ concept.example }}</pre>
             </article>
@@ -61,15 +52,14 @@
       <div class="nav">
         <button type="button" (click)="previous()" [disabled]="current.currentIndex === 0 || transitioning()">Anterior</button>
         <button class="primary" type="button" (click)="next()" [disabled]="!questionReady() || transitioning()">
-          {{ isLast() ? 'Cerrar y revisar' : 'Siguiente' }}
+          {{ isLast() ? 'Cerrar' : 'Siguiente' }}
         </button>
       </div>
     </div>
   }
 } @else {
   <section class="empty">
-    <h2>No hay una sesión activa</h2>
-    <p>Armá una práctica para empezar.</p>
+    <h1>No hay una sesión activa</h1>
     <a routerLink="/simulador">Ir a practicar</a>
   </section>
 }

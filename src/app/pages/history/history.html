@@ -1,30 +1,26 @@
 <section class="intro">
-  <h2>Historial</h2>
-  <p>Retomá una sesión en curso o revisá una cerrada.</p>
+  <h1>Historial</h1>
 </section>
 
 <div class="list">
   @for (session of sessions(); track session.id) {
     <article class="item">
       <div>
-        <small>{{ session.startedAt | date: 'dd/MM/yyyy HH:mm' }}</small>
-        <h3>{{ session.mode === 'entrevista' ? 'Entrevista' : 'Práctica guiada' }}</h3>
+        <small>{{ session.startedAt | date: 'dd/MM/yyyy' }}</small>
+        <h2>{{ session.mode === 'entrevista' ? 'Entrevista' : 'Práctica' }}</h2>
         <p>
-          {{ topics(session) }} · {{ session.questionIds.length }} {{ session.questionIds.length === 1 ? 'pregunta' : 'preguntas' }} ·
-          {{ progress(session.id) }}% respondido ·
-          {{ session.finishedAt ? 'Cerrada' : 'En curso' }}
-          @if (session.finishedAt) {
-            · {{ score(session) }}
-          }
+          {{ topics(session) }} · {{ session.questionIds.length }}
+          {{ session.questionIds.length === 1 ? 'pregunta' : 'preguntas' }}
+          · {{ session.finishedAt ? 'Cerrada' : 'En curso' }}
         </p>
       </div>
       @if (session.finishedAt) {
-        <a class="btn" [routerLink]="['/resultado', session.id]">Revisar</a>
+        <a [routerLink]="['/resultado', session.id]">Revisar</a>
       } @else {
-        <button class="btn" type="button" (click)="resume(session.id)">Continuar</button>
+        <button type="button" (click)="resume(session.id)">Continuar</button>
       }
     </article>
   } @empty {
-    <p class="empty">Todavía no hay sesiones. <a routerLink="/simulador">Armá la primera</a>.</p>
+    <p class="empty">Todavía no hay sesiones. <a routerLink="/simulador">Empezar</a></p>
   }
 </div>

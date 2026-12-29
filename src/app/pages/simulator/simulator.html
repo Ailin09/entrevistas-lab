@@ -1,87 +1,83 @@
 <section class="intro">
-  <h2>Armá tu práctica</h2>
-  <p>Elegí temas y empezá. El resto queda listo si no lo cambiás.</p>
+  <h1>Practicar</h1>
 </section>
 
-<section class="panel">
-  <fieldset>
-    <legend>Temas</legend>
-    <p class="hint">Si no elegís ninguno, entran todos.</p>
-    <div class="chips">
-      @for (item of categories; track item.id) {
-        <button type="button" [class.on]="selectedCategories().includes(item.id)" (click)="toggleCategory(item.id)">
-          {{ item.label }}
-        </button>
-      }
-    </div>
-  </fieldset>
+<fieldset>
+  <legend>Temas</legend>
+  <div class="chips">
+    @for (item of categories; track item.id) {
+      <button type="button" [class.on]="selectedCategories().includes(item.id)" (click)="toggleCategory(item.id)">
+        {{ item.label }}
+      </button>
+    }
+  </div>
+</fieldset>
 
-  <button class="more" type="button" (click)="toggleMore()" [attr.aria-expanded]="moreOpen()">
-    {{ moreOpen() ? 'Ocultar opciones' : 'Más opciones' }}
-  </button>
+<button class="more" type="button" (click)="toggleMore()" [attr.aria-expanded]="moreOpen()">
+  {{ moreOpen() ? 'Menos opciones' : 'Más opciones' }}
+</button>
 
-  @if (moreOpen()) {
-    <div class="advanced">
-      <fieldset>
-        <legend>Modo</legend>
-        <label>
-          <input type="radio" name="mode" [checked]="mode() === 'entrevista'" (change)="mode.set('entrevista')" />
-          Entrevista: una pregunta a la vez
-        </label>
-        <label>
-          <input type="radio" name="mode" [checked]="mode() === 'practica'" (change)="mode.set('practica')" />
-          Práctica guiada
-        </label>
-      </fieldset>
+@if (moreOpen()) {
+  <div class="advanced">
+    <fieldset>
+      <legend>Modo</legend>
+      <label>
+        <input type="radio" name="mode" [checked]="mode() === 'entrevista'" (change)="mode.set('entrevista')" />
+        Entrevista
+      </label>
+      <label>
+        <input type="radio" name="mode" [checked]="mode() === 'practica'" (change)="mode.set('practica')" />
+        Práctica guiada
+      </label>
+    </fieldset>
 
-      <fieldset>
-        <legend>Nivel</legend>
-        <div class="chips">
-          @for (item of levels; track item.id) {
-            <button type="button" [class.on]="selectedLevels().includes(item.id)" (click)="toggleLevel(item.id)">
-              {{ item.label }}
-            </button>
-          }
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Tipo de pregunta</legend>
-        <div class="chips">
-          @for (item of kinds; track item.id) {
-            <button type="button" [class.on]="selectedKinds().includes(item.id)" (click)="toggleKind(item.id)">
-              {{ item.label }}
-            </button>
-          }
-        </div>
-      </fieldset>
-
-      <div class="row">
-        <label>
-          Cantidad
-          <input type="number" min="1" max="12" [value]="count()" (input)="count.set(+$any($event.target).value)" />
-        </label>
-        <label>
-          Segundos por pregunta
-          <input
-            type="number"
-            min="30"
-            max="300"
-            [value]="secondsPerQuestion()"
-            (input)="secondsPerQuestion.set(+$any($event.target).value)"
-          />
-        </label>
-        <label class="check">
-          <input type="checkbox" [checked]="timerEnabled()" (change)="timerEnabled.set($any($event.target).checked)" />
-          Usar temporizador
-        </label>
+    <fieldset>
+      <legend>Nivel</legend>
+      <div class="chips">
+        @for (item of levels; track item.id) {
+          <button type="button" [class.on]="selectedLevels().includes(item.id)" (click)="toggleLevel(item.id)">
+            {{ item.label }}
+          </button>
+        }
       </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tipo</legend>
+      <div class="chips">
+        @for (item of kinds; track item.id) {
+          <button type="button" [class.on]="selectedKinds().includes(item.id)" (click)="toggleKind(item.id)">
+            {{ item.label }}
+          </button>
+        }
+      </div>
+    </fieldset>
+
+    <div class="row">
+      <label>
+        Cantidad
+        <input type="number" min="1" max="12" [value]="count()" (input)="count.set(+$any($event.target).value)" />
+      </label>
+      <label>
+        Segundos
+        <input
+          type="number"
+          min="30"
+          max="300"
+          [value]="secondsPerQuestion()"
+          (input)="secondsPerQuestion.set(+$any($event.target).value)"
+        />
+      </label>
+      <label class="check">
+        <input type="checkbox" [checked]="timerEnabled()" (change)="timerEnabled.set($any($event.target).checked)" />
+        Temporizador
+      </label>
     </div>
-  }
+  </div>
+}
 
-  @if (error()) {
-    <p class="error">{{ error() }}</p>
-  }
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
 
-  <button class="primary" type="button" (click)="start()">Empezar</button>
-</section>
+<button class="primary" type="button" (click)="start()">Empezar</button>

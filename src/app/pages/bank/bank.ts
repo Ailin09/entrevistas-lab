@@ -30,6 +30,7 @@ export class BankPage {
   protected readonly category = signal<CategoryId | 'all'>('all');
   protected readonly level = signal<Level | 'all'>('all');
   protected readonly kind = signal<QuestionKind | 'all'>('all');
+  protected readonly filtersOpen = signal(false);
 
   protected readonly results = computed(() =>
     this.store.filter({
@@ -44,6 +45,7 @@ export class BankPage {
     const initial = this.route.snapshot.queryParamMap.get('categoria');
     if (initial && CATEGORIES.some((item) => item.id === initial)) {
       this.category.set(initial as CategoryId);
+      this.filtersOpen.set(true);
     }
   }
 
@@ -53,5 +55,9 @@ export class BankPage {
 
   protected hasAnswer(id: string): boolean {
     return Boolean(this.store.getSavedAnswer(id)?.text.trim());
+  }
+
+  protected toggleFilters(): void {
+    this.filtersOpen.update((open) => !open);
   }
 }

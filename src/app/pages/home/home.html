@@ -1,35 +1,10 @@
 <section class="hero">
-  <p class="kicker">Hola, {{ displayName() }}</p>
-  <h2>Practicá una entrevista con calma.</h2>
-  <p>Elegí un tema o armá una sesión corta. Después ves qué conviene mejorar.</p>
-  <div class="hero-actions">
-    <a class="btn primary" routerLink="/simulador">Empezar a practicar</a>
-    <a class="btn" routerLink="/banco">Ver preguntas</a>
-  </div>
-  <form class="name-form" (submit)="$event.preventDefault(); saveName()">
-    <label>
-      Tu nombre
-      <input
-        [value]="nameDraft()"
-        (input)="nameDraft.set($any($event.target).value)"
-        placeholder="¿Cómo te llamás?"
-      />
-    </label>
-    <button type="submit">Guardar</button>
-  </form>
+  <h1>Practicá una entrevista.</h1>
+  <a class="start" routerLink="/simulador">Empezar</a>
 </section>
 
-<section class="topics">
-  <div class="section-head">
-    <h3>Temas</h3>
-    <a routerLink="/banco">Ver todas</a>
-  </div>
-  <div class="topic-list">
-    @for (category of categories; track category.id) {
-      <a class="topic" [routerLink]="['/banco']" [queryParams]="{ categoria: category.id }">
-        <span>{{ category.label }}</span>
-        <small>{{ countFor(category.id) }}</small>
-      </a>
-    }
-  </div>
-</section>
+<nav class="topics" aria-label="Temas">
+  @for (category of categories; track category.id) {
+    <a [routerLink]="['/banco']" [queryParams]="{ categoria: category.id }">{{ category.label }}</a>
+  }
+</nav>
