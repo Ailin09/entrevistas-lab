@@ -1,8 +1,24 @@
-.card {
-  background: var(--bg-elevated);
-  border: 2px solid var(--line);
-  border-radius: 0;
-  box-shadow: 4px 4px 0 var(--line);
+.page-head {
+  margin-bottom: 18px;
+}
+
+.page-head p,
+small,
+.empty {
+  color: var(--muted);
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+}
+
+.toolbar,
+.item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .toolbar {
@@ -22,55 +38,44 @@ label {
 
 input,
 select {
+  width: 100%;
   border: 1px solid var(--line);
-  border-radius: 0;
-  border-width: 2px;
+  border-radius: 12px;
   padding: 10px 12px;
-  background: var(--control-bg);
+  background: var(--field);
   color: var(--ink);
-}
-
-.count,
-small {
-  color: var(--muted);
 }
 
 .list {
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
 .item {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px;
+  padding: 16px 18px;
   text-decoration: none;
 }
 
-.badge {
+.item p {
+  margin-top: 4px;
+}
+
+.done {
   align-self: start;
-  justify-self: start;
-  width: fit-content;
-  border-radius: 0;
-  border: 1px solid var(--line);
-  padding: 6px 10px;
-  background: var(--accent-soft);
+  color: var(--muted);
+  font-size: 0.85rem;
   white-space: nowrap;
 }
 
-.badge.done {
-  background: var(--forest-soft);
-}
-
 .empty {
-  padding: 20px;
+  padding: 8px 0;
 }
 
 @media (max-width: 900px) {
-  .toolbar,
-  .item {
+  .toolbar {
     grid-template-columns: 1fr;
-    display: grid;
   }
 }

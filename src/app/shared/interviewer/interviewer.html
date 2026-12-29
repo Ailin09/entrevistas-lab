@@ -1,21 +1,10 @@
 <aside class="room" [class.quiet]="quiet()" [attr.data-mood]="mood()">
-  <div class="booth-label">Cabina</div>
   <div class="presence">
-    <div class="avatar" aria-hidden="true">
-      <span>E</span>
-    </div>
+    <span class="avatar" aria-hidden="true">E</span>
     <div>
       <strong>{{ name }}</strong>
-      <small>{{ role }}</small>
-      <p class="status">{{ status() }}</p>
+      <p>{{ status() }}</p>
     </div>
   </div>
-
-  <div class="wave" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
-
-  <div class="bubble" aria-live="polite">
-    <p>{{ visibleText() }}<span class="caret" [class.on]="typing()"></span></p>
-  </div>
+  <p class="bubble" aria-live="polite">{{ visibleText() }}<span class="caret" [class.on]="typing()"></span></p>
 </aside>

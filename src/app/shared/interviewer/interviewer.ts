@@ -1,5 +1,5 @@
 import { Component, OnDestroy, effect, input, signal } from '@angular/core';
-import { INTERVIEWER_NAME, INTERVIEWER_ROLE, InterviewerMood } from '../../core/utils/interviewer.script';
+import { INTERVIEWER_NAME, InterviewerMood } from '../../core/utils/interviewer.script';
 
 @Component({
   selector: 'app-interviewer',
@@ -13,7 +13,6 @@ export class InterviewerPanel implements OnDestroy {
   readonly quiet = input(false);
 
   protected readonly name = INTERVIEWER_NAME;
-  protected readonly role = INTERVIEWER_ROLE;
   protected readonly visibleText = signal('');
   protected readonly typing = signal(false);
 

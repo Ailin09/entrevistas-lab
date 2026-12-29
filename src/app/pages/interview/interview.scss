@@ -1,17 +1,18 @@
 .stage {
   display: grid;
-  grid-template-columns: minmax(240px, 300px) 1fr;
   gap: 16px;
-  align-items: start;
+  max-width: none;
 }
 
-.card {
-  background: var(--bg-elevated);
-  border: 2px solid var(--line);
-  border-radius: 0;
-  box-shadow: 4px 4px 0 var(--line);
-  padding: 20px;
-  margin-bottom: 16px;
+.meta,
+.nav,
+.prompt,
+.guide,
+.empty {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .meta,
@@ -20,112 +21,68 @@
   justify-content: space-between;
   gap: 12px;
   align-items: center;
+  padding: 14px 18px;
+}
+
+.prompt,
+.guide,
+.empty {
+  padding: 22px;
 }
 
 small,
-.hintless,
-.meta p,
-.waiting p {
+.waiting {
   color: var(--muted);
 }
 
-.prompt h2 {
+.prompt h1 {
   white-space: pre-wrap;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.25;
 }
 
 .danger {
   color: var(--danger);
 }
 
-.tick {
-  animation: tick 1s ease-in-out infinite;
-}
-
-label,
-.answer-field {
-  display: grid;
-  gap: 8px;
-}
-
 button {
   border: 1px solid var(--line);
-  border-radius: 0;
-  border-width: 2px;
-  background: var(--control-bg);
+  border-radius: 999px;
+  background: var(--field);
   color: var(--ink);
   padding: 10px 14px;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-button:hover:not(:disabled) {
-  transform: translateY(-1px);
+.guide-btn {
+  justify-self: start;
 }
 
 .primary {
-  background: var(--ink);
-  color: var(--on-ink);
-  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 650;
 }
 
 button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-  transform: none;
 }
 
 .guide article {
+  padding-top: 14px;
+  margin-top: 14px;
   border-top: 1px solid var(--line);
-  padding-top: 12px;
 }
 
 pre {
   white-space: pre-wrap;
   background: var(--code-bg);
-  padding: 10px;
-  border-radius: 0;
-  border-width: 2px;
+  padding: 12px;
+  border-radius: 12px;
 }
 
 .empty a {
-  color: var(--accent);
-}
-
-.appear {
-  animation: cue-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.delay {
-  animation-delay: 0.08s;
-}
-
-@keyframes cue-in {
-  from {
-    opacity: 0;
-    transform: translateX(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes tick {
-  50% {
-    transform: scale(1.06);
-  }
-}
-
-@media (max-width: 900px) {
-  .stage {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .appear,
-  .tick,
-  button {
-    animation: none;
-    transition: none;
-  }
+  display: inline-block;
+  margin-top: 12px;
 }

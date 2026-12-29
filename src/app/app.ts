@@ -12,15 +12,12 @@ import { PrefsService } from './core/services/prefs.service';
   styleUrl: './app.scss',
 })
 export class App {
-  private readonly store = inject(PracticeStore);
   private readonly prefs = inject(PrefsService);
   private readonly audio = inject(AmbientAudioService);
+  private readonly store = inject(PracticeStore);
 
   protected readonly menuOpen = signal(false);
   protected readonly nameDraft = signal(this.store.profile().name);
-  protected readonly displayName = computed(() => this.store.profile().name || 'colega');
-  protected readonly practicedCount = this.store.practicedCount;
-  protected readonly completedCount = computed(() => this.store.completedSessions().length);
   protected readonly theme = computed(() => this.prefs.prefs().theme);
   protected readonly music = computed(() => this.prefs.prefs().music);
   protected readonly themes: { id: ThemeId; label: string }[] = [

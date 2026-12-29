@@ -1,15 +1,23 @@
-.card {
-  background: var(--bg-elevated);
-  border: 2px solid var(--line);
-  border-radius: 0;
-  box-shadow: 4px 4px 0 var(--line);
-  padding: 20px;
-  margin-bottom: 16px;
+.page-head {
+  margin-bottom: 18px;
 }
 
-.intro p,
-small {
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+}
+
+.page-head p,
+legend {
   color: var(--muted);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
 }
 
 fieldset {
@@ -19,49 +27,79 @@ fieldset {
 }
 
 legend {
-  font-weight: 700;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .chips,
 .row,
-label {
+fieldset label {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
 
 .chips button,
+.more,
 .primary,
 input[type='number'] {
   border: 1px solid var(--line);
-  border-radius: 0;
-  border-width: 2px;
+  border-radius: 999px;
   padding: 8px 12px;
-  background: var(--control-bg);
+  background: var(--field);
   color: var(--ink);
 }
 
-.chips button.on,
-.primary {
+.chips button.on {
   background: var(--ink);
-  color: var(--on-ink);
   border-color: var(--ink);
+  color: var(--bg);
+}
+
+.more {
+  display: block;
+  margin: 0 0 16px;
+  background: transparent;
 }
 
 .row {
   align-items: end;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 
 .row label {
   display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
-.check {
+input[type='number'] {
+  width: 96px;
+  border-radius: 12px;
+}
+
+.row label.check {
+  display: flex;
   align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  min-height: 42px;
+}
+
+input[type='radio'],
+input[type='checkbox'] {
+  accent-color: var(--ink);
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  padding: 12px 18px;
+  font-weight: 650;
 }
 
 .error {
   color: var(--danger);
+  margin-bottom: 12px;
 }

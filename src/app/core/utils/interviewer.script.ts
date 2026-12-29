@@ -7,7 +7,7 @@ export interface InterviewerCue {
 }
 
 export const INTERVIEWER_NAME = 'Entrevistadora';
-export const INTERVIEWER_ROLE = 'Cabina de entrevista';
+export const INTERVIEWER_ROLE = 'Te escucha';
 
 export function openingCue(candidateName: string, mode: 'entrevista' | 'practica'): InterviewerCue {
   const name = candidateName.trim() || 'hola';

@@ -1,24 +1,25 @@
-.card {
-  background: var(--bg-elevated);
-  border: 2px solid var(--line);
-  border-radius: 0;
-  box-shadow: 4px 4px 0 var(--line);
-  padding: 20px;
-}
-
 .intro {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
-.intro p,
+h1 {
+  font-size: 2.2rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 4px 0;
+}
+
 small,
-.item p {
+.item p,
+.empty {
   color: var(--muted);
 }
 
 .list {
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
 .item {
@@ -26,13 +27,25 @@ small,
   justify-content: space-between;
   gap: 16px;
   align-items: center;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
-.btn {
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: var(--on-ink);
-  border-radius: 0;
-  padding: 10px 14px;
+.item a,
+.item button {
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 12px;
   text-decoration: none;
+}
+
+@media (max-width: 700px) {
+  .item {
+    display: grid;
+  }
 }

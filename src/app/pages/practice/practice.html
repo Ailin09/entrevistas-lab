@@ -1,5 +1,5 @@
 @if (question(); as item) {
-  <a class="back" routerLink="/banco">Volver al banco</a>
+  <a class="back" routerLink="/banco">Preguntas</a>
 
   <div class="stage">
     <app-interviewer
@@ -8,73 +8,65 @@
       [message]="cue().message"
       [quiet]="quiet()"
     />
-    <div>
-      <section class="card prompt">
-        <small>
-          {{ categoryLabel(item.category) }} · {{ levelLabel(item.level) }} · {{ kindLabel(item.kind) }}
-        </small>
-        <h2>{{ item.prompt }}</h2>
-        <div class="timer-row">
-          <button type="button" (click)="toggleTimer()">
-            {{ timerOn() ? 'Pausar timer' : 'Activar timer' }}
-          </button>
-          <strong [class.over]="remaining() === 0 && timerOn() === false">{{ formatDuration(remaining()) }}</strong>
-          <span>Tiempo sugerido: {{ formatDuration(item.recommendedSeconds) }}</span>
-        </div>
-      </section>
 
-      <section class="card editor">
-        <div class="answer-field">
-          <span>Tu respuesta</span>
-          <app-answer-box
-            [value]="draft()"
-            placeholder="Escribí o hablá como si estuvieras en la entrevista. El borrador se guarda solo."
-            (valueChange)="onDraft($event)"
-          />
-        </div>
-        <div class="actions">
-          <button class="primary" type="button" (click)="evaluate()">Evaluar mi respuesta</button>
-          <span>{{ savedNote() }}</span>
-        </div>
-      </section>
+    <section class="prompt">
+      <small>{{ categoryLabel(item.category) }} · {{ levelLabel(item.level) }}</small>
+      <h1>{{ item.prompt }}</h1>
+      <div class="timer-row">
+        <button type="button" (click)="toggleTimer()">
+          {{ timerOn() ? 'Pausar' : 'Timer' }}
+        </button>
+        <span>{{ formatDuration(remaining()) }}</span>
+      </div>
+    </section>
 
-      @if (evaluation(); as result) {
-        <section class="card evaluation">
-          <h3>Evaluación de la entrevistadora · {{ result.score }}/5</h3>
-          <p>{{ result.summary }}</p>
-          @if (result.covered.length) {
-            <p><strong>Apareció:</strong> {{ result.covered.join(', ') }}</p>
-          }
-          @if (result.missing.length) {
-            <p><strong>Conviene sumar:</strong> {{ result.missing.join(', ') }}</p>
-          }
-        </section>
-      }
+    <app-answer-box
+      [value]="draft()"
+      placeholder="Escribí o hablá tu respuesta."
+      (valueChange)="onDraft($event)"
+    />
 
-      @if (revealed()) {
-        <section class="card guide">
-          <h3>Qué debería incluir una buena respuesta</h3>
-          @for (concept of item.concepts; track concept.title) {
-            <article>
-              <h4>{{ concept.title }}</h4>
-              <p>{{ concept.explanation }}</p>
-              <pre>{{ concept.example }}</pre>
-            </article>
-          }
-          <article>
-            <h4>Ejemplo de respuesta</h4>
-            <p>{{ item.sampleAnswer }}</p>
-          </article>
-          <div class="score">
-            <span>Tu autoevaluación</span>
-            @for (score of [1, 2, 3, 4, 5]; track score) {
-              <button type="button" [class.active]="selfScore() === score" (click)="rate(score)">{{ score }}</button>
-            }
-          </div>
-        </section>
-      }
+    <div class="actions">
+      <button class="primary" type="button" (click)="evaluate()">Evaluar</button>
+      <span>{{ savedNote() }}</span>
     </div>
+
+    @if (evaluation(); as result) {
+      <section class="evaluation">
+        <h2>{{ result.score }}/5</h2>
+        <p>{{ result.summary }}</p>
+        @if (result.covered.length) {
+          <p>Apareció: {{ result.covered.join(', ') }}</p>
+        }
+        @if (result.missing.length) {
+          <p>Conviene sumar: {{ result.missing.join(', ') }}</p>
+        }
+      </section>
+    }
+
+    @if (revealed()) {
+      <section class="guide">
+        <h2>Para una buena respuesta</h2>
+        @for (concept of item.concepts; track concept.title) {
+          <article>
+            <h3>{{ concept.title }}</h3>
+            <p>{{ concept.explanation }}</p>
+            <pre>{{ concept.example }}</pre>
+          </article>
+        }
+        <article>
+          <h3>Ejemplo</h3>
+          <p>{{ item.sampleAnswer }}</p>
+        </article>
+        <div class="score">
+          <span>Tu nota</span>
+          @for (score of [1, 2, 3, 4, 5]; track score) {
+            <button type="button" [class.active]="selfScore() === score" (click)="rate(score)">{{ score }}</button>
+          }
+        </div>
+      </section>
+    }
   </div>
 } @else {
-  <p class="card missing">No encontramos esa pregunta. <a routerLink="/banco">Volver al banco</a></p>
+  <p class="missing">No encontramos esa pregunta. <a routerLink="/banco">Volver</a></p>
 }
