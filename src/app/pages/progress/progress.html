@@ -1,9 +1,29 @@
-<section class="intro">
+<header class="page-head">
   <h1>Progreso</h1>
-  <p>{{ practiced() }} de {{ total }} preguntas · {{ completed() }} sesiones</p>
+  <p>Lo que ya practicaste en este navegador.</p>
+</header>
+
+<section class="stats">
+  <article>
+    <strong>{{ practiced() }}/{{ total }}</strong>
+    <span>Preguntas con respuesta</span>
+  </article>
+  <article>
+    <strong>{{ completed() }}</strong>
+    <span>Sesiones cerradas</span>
+  </article>
+  <article>
+    <strong>{{ autoAverage() ?? 'Sin nota' }}</strong>
+    <span>Promedio de la entrevistadora</span>
+  </article>
+  <article>
+    <strong>{{ average() ?? 'Sin nota' }}</strong>
+    <span>Autoevaluación</span>
+  </article>
 </section>
 
-<section class="topics">
+<section class="panel">
+  <h2>Por tema</h2>
   @for (category of categories; track category.id) {
     <div class="row">
       <span>{{ category.label }}</span>
@@ -14,9 +34,5 @@
     </div>
   }
 </section>
-
-<p class="scores">
-  Entrevistadora {{ autoAverage() ?? 'sin nota' }} · Autoevaluación {{ average() ?? 'sin nota' }}
-</p>
 
 <button class="reset" type="button" (click)="reset()">Borrar progreso</button>

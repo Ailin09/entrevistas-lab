@@ -1,7 +1,10 @@
 .card {
-  padding: 0 0 28px;
-  margin-bottom: 28px;
-  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  margin-bottom: 14px;
 }
 
 small,
@@ -16,7 +19,8 @@ small,
 pre {
   white-space: pre-wrap;
   background: var(--code-bg);
-  padding: 10px 0;
+  padding: 12px;
+  border-radius: 12px;
 }
 
 .score {
@@ -28,6 +32,9 @@ pre {
 
 .evaluation {
   margin: 12px 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--accent-soft);
 }
 
 .evaluation h4,
@@ -40,12 +47,15 @@ pre {
 }
 
 button {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 10px;
+  background: var(--field);
+  color: var(--ink);
 }
 
 button.active {
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }

@@ -1,6 +1,7 @@
 .stage {
   display: grid;
-  gap: 22px;
+  gap: 16px;
+  max-width: none;
 }
 
 .back,
@@ -13,8 +14,18 @@ small,
 
 .back {
   display: inline-block;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   text-decoration: none;
+}
+
+.prompt,
+.evaluation,
+.guide {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
 }
 
 .prompt h1 {
@@ -34,21 +45,19 @@ small,
 }
 
 button {
-  border: 0;
-  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--field);
   color: var(--ink);
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  padding: 10px 14px;
 }
 
 .primary,
 .score button.active {
-  color: var(--on-accent);
   background: var(--accent);
-  border-radius: 999px;
-  padding: 10px 16px;
-  text-decoration: none;
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 650;
 }
 
 .guide article {
@@ -60,5 +69,6 @@ button {
 pre {
   white-space: pre-wrap;
   background: var(--code-bg);
-  padding: 10px 0;
+  padding: 12px;
+  border-radius: 12px;
 }

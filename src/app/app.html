@@ -1,25 +1,26 @@
-<div class="shell" [class.menu-open]="menuOpen()" [class.settings-open]="settingsOpen()">
-  <header class="masthead">
+<div class="shell" [class.menu-open]="menuOpen()">
+  <header class="mobile-bar">
     <a class="brand" routerLink="/" (click)="closeMenu()">EntrevistaLab</a>
-
     <button class="menu-btn" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()">
       Menú
     </button>
+  </header>
+
+  <aside class="sidebar">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      <span class="mark" aria-hidden="true"></span>
+      EntrevistaLab
+    </a>
 
     <nav>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Inicio</a>
       <a routerLink="/simulador" routerLinkActive="active" (click)="closeMenu()">Practicar</a>
       <a routerLink="/banco" routerLinkActive="active" (click)="closeMenu()">Preguntas</a>
       <a routerLink="/historial" routerLinkActive="active" (click)="closeMenu()">Historial</a>
       <a routerLink="/progreso" routerLinkActive="active" (click)="closeMenu()">Progreso</a>
     </nav>
 
-    <button class="text-btn" type="button" (click)="toggleSettings()" [attr.aria-expanded]="settingsOpen()">
-      Ajustes
-    </button>
-  </header>
-
-  @if (settingsOpen()) {
-    <section class="settings">
+    <div class="sidebar-foot">
       <label>
         Nombre
         <input
@@ -45,8 +46,8 @@
           }
         </select>
       </label>
-    </section>
-  }
+    </div>
+  </aside>
 
   <main>
     <router-outlet />

@@ -1,25 +1,38 @@
-.intro {
-  margin-bottom: 28px;
+.page-head {
+  margin-bottom: 18px;
 }
 
 h1 {
-  font-size: 2rem;
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+}
+
+.page-head p,
+legend {
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
 }
 
 fieldset {
   border: 0;
   padding: 0;
-  margin: 0 0 22px;
+  margin: 0 0 18px;
 }
 
 legend {
-  color: var(--muted);
   margin-bottom: 10px;
 }
 
 .chips,
 .row,
-label {
+fieldset label {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
@@ -32,7 +45,7 @@ input[type='number'] {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 8px 12px;
-  background: transparent;
+  background: var(--field);
   color: var(--ink);
 }
 
@@ -44,10 +57,8 @@ input[type='number'] {
 
 .more {
   display: block;
-  border: 0;
-  padding: 0;
-  margin: 4px 0 22px;
-  color: var(--muted);
+  margin: 0 0 16px;
+  background: transparent;
 }
 
 .row {
@@ -63,24 +74,16 @@ input[type='number'] {
 }
 
 input[type='number'] {
-  border-radius: 0;
-  border-width: 0 0 1px;
-  width: 88px;
-  padding-left: 0;
+  width: 96px;
+  border-radius: 12px;
 }
 
 .row label.check {
   display: flex;
-  flex-direction: row;
   align-items: center;
   gap: 8px;
   color: var(--ink);
-  min-height: 36px;
-}
-
-.row label.check input {
-  width: auto;
-  margin: 0;
+  min-height: 42px;
 }
 
 input[type='radio'],
@@ -89,11 +92,11 @@ input[type='checkbox'] {
 }
 
 .primary {
-  display: inline-flex;
   background: var(--accent);
   color: var(--on-accent);
   border-color: var(--accent);
   padding: 12px 18px;
+  font-weight: 650;
 }
 
 .error {

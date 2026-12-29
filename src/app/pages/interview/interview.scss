@@ -1,6 +1,18 @@
 .stage {
   display: grid;
-  gap: 22px;
+  gap: 16px;
+  max-width: none;
+}
+
+.meta,
+.nav,
+.prompt,
+.guide,
+.empty {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .meta,
@@ -9,6 +21,13 @@
   justify-content: space-between;
   gap: 12px;
   align-items: center;
+  padding: 14px 18px;
+}
+
+.prompt,
+.guide,
+.empty {
+  padding: 22px;
 }
 
 small,
@@ -20,7 +39,6 @@ small,
   white-space: pre-wrap;
   font-size: clamp(1.5rem, 3vw, 2rem);
   line-height: 1.25;
-  font-weight: 600;
 }
 
 .danger {
@@ -28,10 +46,11 @@ small,
 }
 
 button {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--ink);
+  padding: 10px 14px;
 }
 
 .guide-btn {
@@ -39,14 +58,14 @@ button {
 }
 
 .primary {
-  color: var(--on-accent);
   background: var(--accent);
-  border-radius: 999px;
-  padding: 10px 16px;
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 650;
 }
 
 button:disabled {
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -59,10 +78,11 @@ button:disabled {
 pre {
   white-space: pre-wrap;
   background: var(--code-bg);
-  padding: 10px 0;
+  padding: 12px;
+  border-radius: 12px;
 }
 
 .empty a {
   display: inline-block;
-  margin-top: 16px;
+  margin-top: 12px;
 }

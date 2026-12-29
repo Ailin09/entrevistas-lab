@@ -1,10 +1,24 @@
 <section class="hero">
-  <h1>Practicá una entrevista.</h1>
-  <a class="start" routerLink="/simulador">Empezar</a>
+  <div>
+    <p class="eyebrow">Práctica de entrevistas</p>
+    <h1>Elegí un tema y ensayá con calma.</h1>
+    <p class="lead">Una pregunta a la vez, con tiempo para pensar y una devolución al terminar.</p>
+  </div>
+  <a class="start" routerLink="/simulador">Empezar práctica</a>
 </section>
 
-<nav class="topics" aria-label="Temas">
-  @for (category of categories; track category.id) {
-    <a [routerLink]="['/banco']" [queryParams]="{ categoria: category.id }">{{ category.label }}</a>
-  }
-</nav>
+<section class="topics">
+  <div class="section-head">
+    <h2>Temas</h2>
+    <a routerLink="/banco">Ver todas las preguntas</a>
+  </div>
+  <div class="grid">
+    @for (category of categories; track category.id) {
+      <a class="topic" [routerLink]="['/banco']" [queryParams]="{ categoria: category.id }">
+        <strong>{{ category.label }}</strong>
+        <span>{{ category.blurb }}</span>
+        <small>{{ countFor(category.id) }} preguntas</small>
+      </a>
+    }
+  </div>
+</section>

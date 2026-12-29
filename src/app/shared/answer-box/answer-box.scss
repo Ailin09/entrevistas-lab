@@ -7,11 +7,11 @@ textarea {
   width: 100%;
   padding: 14px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--field);
   color: var(--ink);
   resize: vertical;
-  min-height: 148px;
+  min-height: 160px;
 }
 
 .tools {
@@ -21,16 +21,17 @@ textarea {
 }
 
 .mic {
-  border: 0;
-  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: var(--field);
   color: var(--ink);
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .mic.on {
-  color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 
 span {

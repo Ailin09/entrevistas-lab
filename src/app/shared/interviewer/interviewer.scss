@@ -1,15 +1,37 @@
 .room {
   display: grid;
-  gap: 6px;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
-.who,
+.presence {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sidebar);
+  color: var(--sidebar-ink);
+  font-weight: 700;
+}
+
+strong,
+.presence p {
+  display: block;
+}
+
+.presence p,
 .room.quiet .bubble {
   color: var(--muted);
-}
-
-.who {
-  font-size: 0.9rem;
 }
 
 .bubble {

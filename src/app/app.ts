@@ -17,7 +17,6 @@ export class App {
   private readonly store = inject(PracticeStore);
 
   protected readonly menuOpen = signal(false);
-  protected readonly settingsOpen = signal(false);
   protected readonly nameDraft = signal(this.store.profile().name);
   protected readonly theme = computed(() => this.prefs.prefs().theme);
   protected readonly music = computed(() => this.prefs.prefs().music);
@@ -36,17 +35,10 @@ export class App {
 
   protected toggleMenu(): void {
     this.menuOpen.update((open) => !open);
-    this.settingsOpen.set(false);
   }
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
-  }
-
-  protected toggleSettings(): void {
-    this.settingsOpen.update((open) => !open);
-    this.menuOpen.set(false);
-    this.nameDraft.set(this.store.profile().name);
   }
 
   protected saveName(): void {
